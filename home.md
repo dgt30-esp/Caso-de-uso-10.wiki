@@ -1,6 +1,9 @@
-El **caso de uso 11** está dedicado a la información relativa a aparcamientos.
+El **caso de uso 10** está dedicado a la información relativa a eventos deportivos.
 
-Este caso de uso pretende la recopilación y publicación de forma centralizada y homogénea la información en tiempo real relativa a aparcamientos en las ciudades españolas. Los agentes/terceros interesados pueden consumir la información mediante la suscripción. Permite en tiempo real por parte de los suministradores el envío de la información a la plataforma DGT 3.0 sobre la disponibilidad plazas de aparcamiento. Los consumidores podrán publicar la información en sus sistemas de información accesibles por el usuario final permitiendo a este planificar mejor sus desplazamientos y considerar el uso del transporte público.
+Este caso de uso pretende recopilar y publicar la información de la localización en tiempo real de todos los eventos deportivos (competiciones ciclistas, eventos de atletismo en carretera, rallies, etc) que puedan afectar a la circulación y seguridad vial
+de los usuarios que transitan por las vías del territorio español.
+
+La forma en que la información del vehículo especial llega al usuario final dependerá de la implementación que realice el agente/tercero que consuma la información de la plataforma DGT 3.0 y la publique al usuario a través del sistema de información del vehículo, aplicación móvil, etc.
 
 La plataforma cuenta con dos funcionalidades diferenciadas para la **publicación (envío)** y para la **suscripción (recepción)** de información. La primera es a través de una API REST y la segunda a través de un servicio MQTT en tiempo real.
 
@@ -10,7 +13,7 @@ A continuación se muestran las URLs con las que se accede a cada funcionalidad:
 
 | Modo        | URL                                    | Descripción                                                                                                                           |
 | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Publicación | https://pre.cmobility30.es/use-case-11 | Endpoint del entorno de integración de clientes para la publicación (ciertos métodos de publicación serán accesibles para el consumo) |
+| Publicación | https://pre.cmobility30.es/use-case-10 | Endpoint del entorno de integración de clientes para la publicación (ciertos métodos de publicación serán accesibles para el consumo) |
 | Suscripción | mqtt://mqtt.pre.cmobility30.es:8883    | Endpoint del entorno de integración para la suscripción                                                                               |
 
 A continuación se describen las dos funcionalidades.
@@ -39,29 +42,165 @@ El protocolo admite un único patrón de mensajería, el patrón **Publicar-Susc
 
 La suscripción al servicio de este caso de uso deberá ser mediante el tópico:
 
-> usecase11/events
+> usecase10/events
 
 En el tópico se publican los eventos en formato JSON. Aquí se puede ver un ejemplo:
 
 ```json
-{
-    "cityIne":50297,
-    "parkingId":1,
-    "free":14,
-    "capacity":158,
-    "timestamp":"2021-03-15T13:34:00.000Z"
-}
+[
+    {
+        "type": "Feature",
+        "geometry": {
+            "type": "LineString",
+            "coordinates": [
+                [-7.002658884,38.558703309],
+                [-7.0026822,38.558659201],
+                [-7.002710472,38.558609749],
+                [-7.012950265,38.532430147],
+                [-7.013053986,38.532339948]
+            ]
+        },
+        "properties": {
+            "objectid_1": 1,
+            "objectid": 42533,
+            "ddtram_cod": 38517,
+            "ddcar_codi": "38517",
+            "ddcar_deno": "De Valverde de Leganés a BA-139 (Táliga)",
+            "ddtram_den": "De Valverde de Leganés a BA-139 (Táliga)",
+            "ddtram_tip": "Diputación Provincial o Foral",
+            "ddtram_tit": "Excma. Diputación Provincial de Badajoz",
+            "ddtram_t_1": "Carretera Convencional",
+            "ddtram_lon": 17.082000000000001,
+            "pk_ini": 0,
+            "pk_fin": 17.021000000000001,
+            "idtipovian": "Convencional (Red Local)",
+            "ddprov_pro": "Badajoz",
+            "ddcom_comu": "Extremadura",
+            "int2": 0,
+            "ddcar_carr": "BA-147",
+            "int2": 3,
+            "pkinigis": 0,
+            "pkfingis": 17021,
+            "shape_leng": 34339.001122430003,
+            "shape_length": 0.00048861940356070344,
+            "timetz": "13:00:00",
+            "timetz": "15:30:00",
+            "pk_inicio_tram_etp": 13.300000000000001,
+            "pk_fin_tram_etp": 16.300000000000001,
+            "tipo_vialidad": "Carretera normalizada",
+            "cod_vialidad": "RCL",
+            "geom": {
+                "type": "Feature",
+                "id": 1,
+                "geometry": {
+                    "type": "MultiLineString",
+                    "coordinates": [
+                        [
+                            [-7.00265888399997,38.558703309000066],
+                            [-7.002682199999981,38.55865920100007,
+                            [-7.002710471999933,38.55860974900003]
+                        ],
+                        [
+                            [-7.012950264999972,38.53243014700007],
+                            [-7.013053985999932,38.53233994800007]
+                        ],
+                        [
+                            [-7.013053985999932,38.53233994800007],
+                            [-7.012950264999972,38.53243014700007]
+                        ],
+                        [
+                            [-7.002710471999933,38.55860974900003],
+                            [-7.002682199999981,38.55865920100007],
+                            [-7.00265888399997,38.558703309000066]
+                        ]
+                    ]
+                }
+            },
+            "tsinicio": "2022-05-28T02:00:00",
+            "tsfin": "2022-05-28T02:00:00",
+            "evento": "CROSS TRAIL DEHESA Y TORO"
+        }
+    }
+]
 ```
 
-- **cityIne** (número entero): identificador del municipio donde se genera el evento según el [INE](https://www.ine.es/daco/daco42/codmun/cod_provincia_estandar.htm)
+Schema para publicación de eventos deportivos a través de la plataforma DGT 3.0. Publica la información geométrica del evento junto con sus carreteras, pk y horarios de paso:
 
-- **parkingId** (número entero): identificador del aparcamiento
+- **type** (string): identificador del Feature.
 
-- **free** (número entero): número de plazas libres del aparcamiento
-
-- **capacity** (número entero): capacidad total del aparcamiento
+- **geometry**: Colección de geometrias de cada tramo etapa de TR10. Representacion geometrica con  las coordenadas.
+  
+  - **type**(string): identificador del tipo de geometría.
+  
+  - **coordinates**: Colección de coordenadas del rutómetro.
 
 - **timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el parking se ha actualizado por última vez. Es necesario que no sea un timestamp futuro con respecto a la hora UTC actual. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
+
+- **properties**: Propiedades del schema para la publicación de eventos deportivos.
+
+- **objectid_1**(int): Código identificador del TramoEtapa
+
+- **objectid**(int): Código identificador del TramoEtapa (TBD)
+
+- **ddtram_cod**(int): (TBD)
+
+- **ddcar_codi**(string): (TBD)
+
+- **ddcar_deno**(string): (TBD)
+
+- **ddtram_den**(string): (TBD)
+
+- **ddtram_tip**(string):(TBD)
+
+- **ddtram_tit**(string): (TBD)
+
+- **ddtram_t_1**(string): (TBD)
+
+- **ddtram_lon**(string): (TBD)
+
+- **pk_ini**(string): (TBD)
+
+- **pk_fin**(string): (TBD)
+
+- **idtipovian**(string): (TBD)
+
+- **ddprov_pro**(string): (TBD)
+
+- **ddcom_comu**(string): (TBD)
+
+- **int2**(string): (TBD)
+
+- **pkinigis**(string): (TBD)
+
+- **pkfingis**(string):(TBD)
+
+- **shape_leng**(string): (TBD)
+
+- **shape_length**(string): (TBD)
+
+- **timetz**(string): (TBD)
+
+- **timetz**(string): (TBD)
+
+- **ddcar_carr**(string): (TBD)
+
+- **pk_inicio_tram_etp**(string): (TBD)
+
+- **pk_fin_tram_etp**(string): (TBD)
+
+- **tipo_vialidad**(string): (TBD)
+
+- **cod_vialidad**(string): (TBD)
+
+- **geom**(string): (TBD)
+
+- **tsinicio**(string): (TBD)
+
+- **tsfin**(string): (TBD)
+
+- **evento** (número entero):(TBD)
+
+
 
 Ver más información y un ejemplo de conexión [aquí](https://gitlab.cs.cmobility30.es/dgt3.0_esp/general/-/wikis/MQTT).
 
@@ -85,7 +224,7 @@ Como se ha indicado anteriormente, todas las respuestas HTTP que no sean **200 �
 }
 ```
 
-*Esto no aplica para el **Caso de Uso 11 - Parkings**. La información relativa a los errores en ese caso se puede encontrar aquí.
+*Esto no aplica para el **Caso de Uso 10 - Eventos deportivos**. La información relativa a los errores en ese caso se puede encontrar aquí.
 
 Estos errores tendrán tres categorías principales:
 
@@ -101,32 +240,22 @@ Estos errores tendrán tres categorías principales:
 
 - HTTP Status: **400 - Bad Request**
   
-  | Code | Message                                                                       |
-  | ---- | ----------------------------------------------------------------------------- |
-  | 0    | Authenticate                                                                  |
-  | 2    | Entity ID not found                                                           |
-  | 3    | Missing required property                                                     |
-  | 4    | The entity received cannot be proccessed                                      |
-  | 5    | Incorrect token received                                                      |
-  | 6    | Expired token received                                                        |
-  | 7    | There is an error with the token provided. Please request a new one           |
-  | 8    | No token received                                                             |
-  | 9    | Required request body is missing                                              |
-  | 10   | Event is marked as expired by timestamp                                       |
-  | 11   | Missing request header                                                        |
-  | 12   | Access denied role                                                            |
-  | 13   | Unique key violated                                                           |
-  | 14   | There is an error in one or more elements                                     |
-  | 15   | Free capacity should not be greater than total capacity                       |
-  | 16   | Invalid GeoJson                                                               |
-  | 17   | GeoJson does not belong to municipality                                       |
-  | 18   | Timestamp can not be future                                                   |
-  | 19   | Day of week not valid. Allowed values: 'L','M','X','J','V','S','D'            |
-  | 20   | TimeTable should not have duplicated days                                     |
-  | 21   | Inconsistent time range: startTime should be before endTime                   |
-  | 22   | Inconsistent time range: there is a crossing schedule                         |
-  | 23   | There was an error when creating the Datex II file                            |
-  | 24   | There are no parkings in municipality or the provided INE code is not correct |
+  | Code | Message                                                             |
+  | ---- | ------------------------------------------------------------------- |
+  | 0    | Authenticate                                                        |
+  | 2    | Entity ID not found                                                 |
+  | 3    | Missing required property                                           |
+  | 4    | The entity received cannot be proccessed                            |
+  | 5    | Incorrect token received                                            |
+  | 6    | Expired token received                                              |
+  | 7    | There is an error with the token provided. Please request a new one |
+  | 8    | No token received                                                   |
+  | 9    | Required request body is missing                                    |
+  | 10   | Event is marked as expired by timestamp                             |
+  | 11   | Missing request header                                              |
+  | 12   | Access denied role                                                  |
+  | 13   | Unique key violated                                                 |
+  | 14   | There is an error in one or more elements                           |
 
 En el caso de obtener un *error 3 - Missing required property* la respuesta obtenida tendrá un valor en el *message* que nos indicará los campos que faltan por enviar:
 
@@ -144,4 +273,4 @@ En el caso de obtener un *error 3 - Missing required property* la respuesta obte
   
   | Code | Message        |
   | ---- | -------------- |
-  | 25   | Internal error |
+  | 15   | Internal error |
