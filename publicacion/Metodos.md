@@ -1,126 +1,39 @@
-Estos *endpoints* son métodos del caso de uso que tienen el objetivo de crear, actualizar, obtener información o eliminar un aparcamiento.
+Estos *endpoints* son métodos del caso de uso que tienen el objetivo de publicar  información relativa a los eventos deportivos y la publicación de la información de conos.
 
-#### Creación de un aparcamiento
 
-- Method: POST
 
-- URL: {baseUrl}/v1/parking
+#### Actualización de la información dinámica del progreso de un evento deportivo
 
-- Body:
-  
-  ```json
-  [
-      {
-          
-      "cityIne": 50297,
-      "parkingName": "Parking Plaza España",
-      "parkingId": 1,
-      "address": "C. del Coso, 45",
-      "cp": 50003,
-      "observations": "Primera planta solo plazas reservadas",
-      "accessConditions": "Altura máxima 2,10 m",
-      "capacity": 168,
-      "free": 23,
-      "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-              [
-                  [-0.880468,41.652120],
-                  [-0.880676,41.652234],
-                  [-0.880306,41.652211],
-                  [-0.880575,41.652344],
-                  [-0.880676,41.652234],
-                  [-0.880468,41.652120]
-              ]
-          ]
-      },
-      "timestamp": "2022-03-07T12:31:00",
-      "timetable": {
-          "exceptions":"Excepto fútbol",
-          "days":[
-              {
-                  "day":"J",
-                  "timeRanges":[
-                      {
-                          "startTime":"08:00:00",
-                          "endTime":"17:00:00"
-                      },
-                      {
-                          "startTime":"18:00:00",
-                          "endTime":"22:00:00"
-                      },
-                      {
-                          "startTime":"22:30:00",
-                          "endTime":"23:55:00"
-                      }
-                  ]
-              },
-              {
-                  "day":"D",
-                  "timeRanges":[
-                      {
-                          "startTime":"08:00:00",
-                          "endTime":"22:00:00"
-                      }
-                  ]
-              }
-          ]
-      }
-  }
-  ]
-  ```
-
-       **(*)= Campo requerido**
-
-- **(*)cityIne**: Identificador del municipio donde se genera el evento según el INE.
-
-- **cityName**: Ciudad en la que se encuentra el aparcamiento.
-
-- **(*)parkingName**: Nombre del aparcamiento.
-
-- **(*)parkingId**: Identificador del aparcamiento.
-
-- **address**: Dirección del aparcamiento.
-
-- **(*)cp**: Código postal del aparcamiento.
-
-- **observations**:Información adicional del aparcamiento.
-
-- **accessConditions**: Condiciones de acceso especiales del aparcamiento.
-
-- **free**: Plazas libres del aparcamiento.
-
-- **capacity**: Capacidad del aparcamiento.
-
-- **timestamp**: Fecha de última actualización de la información del aparcamiento.
-
-- **(*)Timetable**: Horario de funcionamiento del aparcamiento por día de la semana.
-
-- **(*)geometry**: información geoespacial del aparcamiento.
-
-#### Actualización de un aparcamiento
-
-El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información de cada aparcamiento.
+El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento deportivo. Se puede diferenciar la información **dinámica** a diferencia de la estática **contiene el campo beaconStart y beaconEnd**.
 
 - Method: PUT
 
-- URL: {baseUrl}/v1/parking
+- URL: {baseUrl}/v1/tracking/event
 
-- Actualiza los datos de un aparcamiento (cityIne, parkingId, free, capacity,timestamp)
+- Actualiza los datos dinámicos del evento deportivo
   
   ```json
   [
-      {
-      "cityIne":50297,
-      "parkingId":1,
-      "free":58,
-      "capacity":168,
-      "timestamp":"2022-03-07T12:31:00"
-      }
+   {
+    "actionId": "1",
+    "timestamp": "2000-12-12T15:00:00",
+    "hdop" : "",
+    "speed": "",
+    "beaconStart" : {
+          "beaconId" : "1",
+          "lon" : "-8.103828007999937",
+          "lat" : "42.437257490000036"
+      },
+    "beaconEnd" : {
+        "beaconId" : "1",
+          "lon" : "-8.103828007999937",
+          "lat" : "42.437257490000036"
+    }
+  }
   ]
   ```
   
-  **(*)= Campo requerido**
+  **(*)= Campo requerido** TBD CHANGE MISSING
   
   · **(*)cityIne**: Identificador del municipio donde se genera el evento según el INE.
   
@@ -131,150 +44,83 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
   · **capacity**: Capacidad del aparcamiento.
   
   · **(*)timestamp**: Fecha de actualización de la información.
+  
+  #### Actualización de la información estática del progreso de un evento deportivo
+  
+  El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento. Se puede diferenciar la información **estática** se enviará el siguiente body que a diferencia del dinámico **no contiene el campo beaconEnd**.
+  
+  - Method: PUT
+  
+  - URL: {baseUrl}/v1/tracking/event
+  
+  - Actualiza los datos de información estática de un plan deportivo
+    
+    ```json
+    {
+      "actionId": "1",
+      "timestamp": "2000-12-12T15:00:00",
+      "hdop": "",
+      "speed": "",
+      "beaconStart": {
+        "beaconId": "1",
+        "lon": "-8.103828007999937",
+        "lat": "42.437257490000036"
+      }
+    }
+    ```
+    
+    **(*)= Campo requerido** TBD CHANGE MISSING
+    
+    · **actionId**: Identificador del municipio donde se genera el evento según el INE.
+    
+    · **timestamp**: Identificador del aparcamiento.
+    
+    · **hdop**: Plazas libres del aparcamiento.
+    
+    · **speed**: Capacidad del aparcamiento.
+    
+    · **beaconStart**: Capacidad del aparcamiento.
+    
+    · **beaconId**: Capacidad del aparcamiento.
+    
+    · **lon**: Capacidad del aparcamiento.
+    
+    · **lat**: Capacidad del aparcamiento.
 
-#### Obtener información de los aparcamientos de un municipio
+#### Publicación de la ubicación de un cono
 
 - Method: GET
 
-- URL: {baseUrl}/v1/parking/{cityIne}
+- URL: {baseUrl}/v1/events
 
 - Respuesta:
   
   ```json
   [
       {
-          
-      "cityIne": 50297,
-      "parkingName": "Parking Plaza España",
-      "parkingId": 1,
-      "address": "C. del Coso, 45",
-      "cp": 50003,
-      "observations": "Primera planta solo plazas reservadas",
-      "accessConditions": "Altura máxima 2,10 m",
-      "capacity": 168,
-      "free": 23,
-      "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-              [
-                  [-0.880468,41.652120],
-                  [-0.880676,41.652234],
-                  [-0.880306,41.652211],
-                  [-0.880575,41.652344],
-                  [-0.880676,41.652234],
-                  [-0.880468,41.652120]
-              ]
-          ]
-      },
-      "timestamp": "2022-03-07T12:31:00",
-      "timetable": {
-          "exceptions":"Excepto fútbol",
-          "days":[
-              {
-                  "day":"J",
-                  "timeRanges":[
-                      {
-                          "startTime":"08:00:00",
-                          "endTime":"17:00:00"
-                      },
-                      {
-                          "startTime":"18:00:00",
-                          "endTime":"22:00:00"
-                      },
-                      {
-                          "startTime":"22:30:00",
-                          "endTime":"23:55:00"
-                      }
-                  ]
-              },
-              {
-                  "day":"D",
-                  "timeRanges":[
-                      {
-                          "startTime":"08:00:00",
-                          "endTime":"22:00:00"
-                      }
-                  ]
-              }
-          ]
-      }
-  }
+      "actionId": "{{$guid}}",
+      "beaconId": "862506044003724",
+      "beaconTypeId": 1,
+      "timestamp": "{{$isoTimestamp}}",
+      "lat": 41.456123,
+      "lon": 1.928123,
+      "vehicleTypeId": 0,
+      "hdop": 1,
+      "deviceTypeId": 3,
+      "deviceUseTypeId": 3,
+      "speed": 0
+       }
   ]
   ```
 
-#### Obtener información de un aparcamiento
+· **(*)cityIne**: Identificador del municipio donde se genera el evento según el INE.
 
-- Method: GET
+· **(*)parkingId**: Identificador del aparcamiento.
 
-- URL: {baseUrl}/v1/parking/{cityIne}/{parkingId}
+· **free**: Plazas libres del aparcamiento.
 
-- Respuesta:
-  
-  ```json
-  [
-      {
-          
-      "cityIne": 50297,
-      "parkingName": "Parking Plaza España",
-      "parkingId": 1,
-      "address": "C. del Coso, 45",
-      "cp": 50003,
-      "observations": "Primera planta solo plazas reservadas",
-      "accessConditions": "Altura máxima 2,10 m",
-      "capacity": 168,
-      "free": 23,
-      "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-              [
-                  [-0.880468,41.652120],
-                  [-0.880676,41.652234],
-                  [-0.880306,41.652211],
-                  [-0.880575,41.652344],
-                  [-0.880676,41.652234],
-                  [-0.880468,41.652120]
-              ]
-          ]
-      },
-      "timestamp": "2022-03-07T12:31:00",
-      "timetable": {
-          "exceptions":"Excepto fútbol",
-          "days":[
-              {
-                  "day":"J",
-                  "timeRanges":[
-                      {
-                          "startTime":"08:00:00",
-                          "endTime":"17:00:00"
-                      },
-                      {
-                          "startTime":"18:00:00",
-                          "endTime":"22:00:00"
-                      },
-                      {
-                          "startTime":"22:30:00",
-                          "endTime":"23:55:00"
-                      }
-                  ]
-              },
-              {
-                  "day":"D",
-                  "timeRanges":[
-                      {
-                          "startTime":"08:00:00",
-                          "endTime":"22:00:00"
-                      }
-                  ]
-              }
-          ]
-      }
-  }
-  ]
-  ```
+· **capacity**: Capacidad del aparcamiento.
 
+· **(*)timestamp**: Fecha de actualización de la información.
 
-#### Borrar aparcamiento
-
-- Method: DEL
-
-- URL: {baseUrl}/v1/parking/{cityIne}/{parkingId}
+#### 

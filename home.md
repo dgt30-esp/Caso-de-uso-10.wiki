@@ -138,15 +138,15 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **properties**: Propiedades del schema para la publicación de eventos deportivos.
 
-- **objectid_1**(int): Código identificador del TramoEtapa
+- **objectid_1**(integer): Identificador del TramoEtapa
 
-- **objectid**(int): Código identificador del TramoEtapa (TBD)
+- **objectid**(integer): Identificador del objeto según GIS.
 
-- **ddtram_cod**(int): (TBD)
+- **ddtram_cod**(int): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)"
 
-- **ddcar_codi**(string): (TBD)
+- **ddcar_codi**(string): Identificador de la carretera en BDC (Base de Datos de Carreteras)
 
-- **ddcar_deno**(string): (TBD)
+- **ddcar_deno**(string): Denominación de carretera en BDC (Base de Datos de Carreteras)
 
 - **ddtram_den**(string): (TBD)
 
@@ -199,8 +199,6 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 - **tsfin**(string): (TBD)
 
 - **evento** (número entero):(TBD)
-
-
 
 Ver más información y un ejemplo de conexión [aquí](https://gitlab.cs.cmobility30.es/dgt3.0_esp/general/-/wikis/MQTT).
 
