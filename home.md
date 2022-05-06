@@ -76,12 +76,10 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
             "idtipovian": "Convencional (Red Local)",
             "ddprov_pro": "Badajoz",
             "ddcom_comu": "Extremadura",
-            "int2": 0,
+            "color": 0,
             "ddcar_carr": "BA-147",
-            "int2": 3,
             "pkinigis": 0,
             "pkfingis": 17021,
-            "shape_leng": 34339.001122430003,
             "shape_length": 0.00048861940356070344,
             "timetz": "13:00:00",
             "timetz": "15:30:00",
@@ -148,57 +146,55 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **ddcar_deno**(string): Denominación de carretera en BDC (Base de Datos de Carreteras)
 
-- **ddtram_den**(string): (TBD)
+- **ddtram_den**(string): Denominación del tramo en base de datos de carreteras
 
-- **ddtram_tip**(string):(TBD)
+- **ddtram_tip**(string):Tipología del titular del tramo en bases de datos de carreteras
 
-- **ddtram_tit**(string): (TBD)
+- **ddtram_tit**(string): Nombre del titular del tramo en bases de datos de carreteras
 
-- **ddtram_t_1**(string): (TBD)
+- **ddtram_t_1**(string):Tipología del tramo en base de datos de carreteras
 
-- **ddtram_lon**(string): (TBD)
+- **ddtram_lon**(integer):Longitud total del tramo en base de datos de carreteras
 
-- **pk_ini**(string): (TBD)
+- **pk_ini**(string): Punto kilométrico de inicio del tramo y oficial del tramo en base de datos de carreteras.
 
-- **pk_fin**(string): (TBD)
+- **pk_fin**(string): Punto kilométrico de fin del tramo y oficial del tramo en base de datos de carreteras.
 
-- **idtipovian**(string): (TBD)
+- **idtipovian**(string): Tipología de la carretera en Bases de datos de carreteras
 
-- **ddprov_pro**(string): (TBD)
+- **ddprov_pro**(string): Provincia del tramo en base de datos de carreteras
 
-- **ddcom_comu**(string): (TBD)
+- **ddcom_comu**(string): Comunidad autónoma del tramo en base de datos de carreteras
 
-- **int2**(string): (TBD)
+- **color**(string): Color de vía segun GIS para mapamovilidad.es
 
-- **pkinigis**(string): (TBD)
+- **pkinigis**(integer): Punto kilométrico de inicio del tramo según el GIS.
 
-- **pkfingis**(string):(TBD)
+- **pkfingis**(integer): Punto kilométrico de fin del tramo según GIS.
 
-- **shape_leng**(string): (TBD)
+- **shape_length**(numeric): Longitud de la forma según coordenadas
 
-- **shape_length**(string): (TBD)
+- **hora_fin_paso**(Time): Horario de paso del último participante
 
-- **timetz**(string): (TBD)
+- **hora_inicio_paso**(Time): Horario de paso del primer participante
 
-- **timetz**(string): (TBD)
+- **ddcar_carr**(string): Nomenclatura oficial de la carretera en base de datos de carreteras
 
-- **ddcar_carr**(string): (TBD)
+- **pk_inicio_tram_etp**(integer): Punto kilométrico de inicio de ocupación del tramo 
 
-- **pk_inicio_tram_etp**(string): (TBD)
+- **pk_fin_tram_etp**(integer): Punto kilométrico de fin de ocupación del tramo etapa
 
-- **pk_fin_tram_etp**(string): (TBD)
+- **tipo_vialidad**(string): Descripción de la vialidad por la que se ve afectado el tramo
 
-- **tipo_vialidad**(string): (TBD)
+- **cod_vialidad**(string): Código identificativo de la vialidad por la que se ve afectado el tramo
 
-- **cod_vialidad**(string): (TBD)
+- **geom**(string): Colección de coordenadas del rutometro.
 
-- **geom**(string): (TBD)
+- **tsinicio**(ZonedDateTime): Fecha de inicio de la prueba. 
 
-- **tsinicio**(string): (TBD)
+- **tsfin**(ZonedDateTime): Fecha de fin de la prueba.
 
-- **tsfin**(string): (TBD)
-
-- **evento** (número entero):(TBD)
+- **evento** (número entero): Denominación del evento resuelto en DGT
 
 Ver más información y un ejemplo de conexión [aquí](https://gitlab.cs.cmobility30.es/dgt3.0_esp/general/-/wikis/MQTT).
 

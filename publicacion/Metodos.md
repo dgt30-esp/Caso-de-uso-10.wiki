@@ -6,7 +6,7 @@ Estos *endpoints* son métodos del caso de uso que tienen el objetivo de publica
 
 El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento deportivo. Se puede diferenciar la información **dinámica** a diferencia de la estática **contiene el campo beaconStart y beaconEnd**.
 
-- Method: PUT
+- Method: POST
 
 - URL: {baseUrl}/v1/tracking/event
 
@@ -33,23 +33,38 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
   ]
   ```
   
-  **(*)= Campo requerido** TBD CHANGE MISSING
-  
-  · **(*)cityIne**: Identificador del municipio donde se genera el evento según el INE.
-  
-  · **(*)parkingId**: Identificador del aparcamiento.
-  
-  · **free**: Plazas libres del aparcamiento.
-  
-  · **capacity**: Capacidad del aparcamiento.
-  
-  · **(*)timestamp**: Fecha de actualización de la información.
+    **(*)= Campo requerido** TBD CHANGE MISSING
+    
+    · **actionId**:  TBD
+    
+    · **timestamp**:  TBD
+    
+    · **hdop**:  TBD
+    
+    · **speed**:  TBD
+    
+    · **beaconStart**:  TBD
+    
+    · **beaconId**:  TBD
+    
+    · **lon**:  TBD
+    
+    · **lat**:  TBD
+
+    · **beaconEnd**:  TBD
+    
+    · **beaconId**:  TBD
+    
+    · **lon**:  TBD
+    
+    · **lat**:  TBD
+    
   
   #### Actualización de la información estática del progreso de un evento deportivo
   
   El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento. Se puede diferenciar la información **estática** se enviará el siguiente body que a diferencia del dinámico **no contiene el campo beaconEnd**.
   
-  - Method: PUT
+  - Method: POST
   
   - URL: {baseUrl}/v1/tracking/event
   
@@ -71,25 +86,25 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
     
     **(*)= Campo requerido** TBD CHANGE MISSING
     
-    · **actionId**: Identificador del municipio donde se genera el evento según el INE.
+    · **actionId**:  TBD
     
-    · **timestamp**: Identificador del aparcamiento.
+    · **timestamp**:  TBD
     
-    · **hdop**: Plazas libres del aparcamiento.
+    · **hdop**:  TBD
     
-    · **speed**: Capacidad del aparcamiento.
+    · **speed**:  TBD
     
-    · **beaconStart**: Capacidad del aparcamiento.
+    · **beaconStart**:  TBD
     
-    · **beaconId**: Capacidad del aparcamiento.
+    · **beaconId**:  TBD
     
-    · **lon**: Capacidad del aparcamiento.
+    · **lon**:  TBD
     
-    · **lat**: Capacidad del aparcamiento.
+    · **lat**:  TBD
 
 #### Publicación de la ubicación de un cono
 
-- Method: GET
+- Method: POST
 
 - URL: {baseUrl}/v1/events
 
@@ -113,14 +128,26 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
   ]
   ```
 
-· **(*)cityIne**: Identificador del municipio donde se genera el evento según el INE.
+· **actionId**:  TBD
 
-· **(*)parkingId**: Identificador del aparcamiento.
+· **beaconId**: TBD
 
-· **free**: Plazas libres del aparcamiento.
-
-· **capacity**: Capacidad del aparcamiento.
+· **beaconTypeId**:  TBD
 
 · **(*)timestamp**: Fecha de actualización de la información.
+
+· **lat**:  TBD
+
+· **lon**:  TBD
+
+· **vehicleTypeId**:  TBD
+
+· **hdop**:  TBD
+
+· **deviceTypeId**:  TBD
+
+· **deviceUseTypeId**:  TBD
+
+· **speed**: TBD
 
 #### 
