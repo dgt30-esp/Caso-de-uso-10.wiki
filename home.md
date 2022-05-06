@@ -202,12 +202,6 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 Ver más información y un ejemplo de conexión [aquí](https://gitlab.cs.cmobility30.es/dgt3.0_esp/general/-/wikis/MQTT).
 
-Además los suscriptores también podrá acceder a los siguientes métodos de publicación de la API REST para la obtención de información:
-
-- Información relativa a los métodos específicos de publicación accesibles:
-
-> [Métodos de suscripción](suscripcion/Metodos)
-
 **Nota:** *La información que se está publicando en el entorno de desarrollo es una simulación con información no real que va cambiando a lo largo del día, de forma que se pueda probar la interface de consumo.*
 
 ## Errores
