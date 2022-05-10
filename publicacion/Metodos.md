@@ -39,9 +39,9 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
     
     · **timestamp**:  TBD
     
-    · **hdop**:  TBD
+    · **hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
     
-    · **speed**:  TBD
+    · **speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
     
     · **beaconStart**:  TBD
     
@@ -86,21 +86,22 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
     
     **(*)= Campo requerido** TBD CHANGE MISSING
     
-    · **actionId**:  TBD
+    · **(*)actionId** (texto):  Identificador único del evento
     
-    · **timestamp**:  TBD
+    · **timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
     
-    · **hdop**:  TBD
+    · **hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
     
     · **speed**:  TBD
     
     · **beaconStart**:  TBD
     
-    · **beaconId**:  TBD
-    
-    · **lon**:  TBD
-    
-    · **lat**:  TBD
+    · **(*)beaconId** (texto): Identificador único de la baliza (por ejemplo, la MAC)
+
+    · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+
+    · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+
 
 #### Publicación de la ubicación de un cono
 
