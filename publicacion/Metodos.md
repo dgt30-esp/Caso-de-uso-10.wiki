@@ -127,7 +127,6 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
     "deviceTypeId": 3,
     "deviceUseTypeId": 3,
     "speed": 0
-      }
     }
     ```
 
@@ -145,7 +144,7 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
 
 · **(*)vehicleTypeId** (número entero): Identificador del tipo de evento. Posibles valores en /eventTypes. 1 = VAC en camino, 2 = VAC en intervención, 3 = VAC intervención finalizada
 
-· **(*)hdop**:  Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+· **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
 
 · **(*)deviceTypeId**:  Identificador del tipo de dispositivo desde el que se envía la información. El valor es /DeviceTypes. 3= Cono.
 
