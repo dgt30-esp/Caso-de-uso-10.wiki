@@ -125,7 +125,8 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
        "deviceUseTypeId": 3,
        "speed": 0
        }
-  
+    ```
+    
   **(*)= Campo requerido**
 
 · **(*)actionId** (string): Identificador único del evento
