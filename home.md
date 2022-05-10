@@ -48,77 +48,80 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
 
 ```json
 [
-    {
-        "type": "Feature",
-        "geometry": {
+{
+    "type": "Feature",
+    "geometry": {
+        "type": "LineString",
+        "coordinates": [
+            [-8.103828008, 42.43725749],
+            [-8.103811299, 42.4371521],
+            [-8.103694601, 42.436921801],
+            [-8.1035701, 42.436750501],
+            [-8.103351901, 42.436613301]
+        ]
+    },
+    "properties": {
+        "objectid_1": 1,
+        "objectid": 63993,
+        "ddtram_cod": 58651,
+        "ddcar_codi": "58312",
+        "ddcar_deno": "De Carballiño (N-541) a Parada de Laviote (OU-0416)",
+        "ddtram_den": "De Carballiño (N-541) a Parada de Laviote (OU-0416)",
+        "ddtram_tip": "Diputación Provincial o Foral",
+        "ddtram_tit": "Excma. Diputación Provincial de Orense",
+        "ddtram_t_1": "Carretera Convencional",
+        "ddtram_lon": 14.802,
+        "pk_ini": 0,
+        "pk_fin": 14.52,
+        "idtipovian": "Convencional (Red Provincial)",
+        "ddprov_pro": "Ourense",
+        "ddcom_comu": "Galicia",
+        "color": 0,
+        "ddcar_carr": "OU-0417",
+        "ddtvia_ord": 3,
+        "pkinigis": 0,
+        "pkfingis": 14520,
+        "shape_leng": 29189.174671589997,
+        "shape_length": 0.046871310877717093,
+        "hora_inicio_paso": "15:30:00",
+        "hora_fin_paso": "21:00:00",
+        "pk_inicio_tram_etp": 0.20000000000000001,
+        "pk_fin_tram_etp": 4.75,
+        "tipo_vialidad": "Carretera normalizada",
+        "cod_vialidad": "RCL",
+        "geom": {
             "type": "LineString",
             "coordinates": [
-                [-7.002658884,38.558703309],
-                [-7.0026822,38.558659201],
-                [-7.002710472,38.558609749],
-                [-7.012950265,38.532430147],
-                [-7.013053986,38.532339948]
+                [-8.103828007999937, 42.437257490000036],
+                [-8.103811298999972, 42.43715210000005],
+                [-8.103694600999972, 42.43692180100004],
+                [-8.093740699999955, 42.434503101000075],
+                [-8.093614100999957, 42.43436520100005],
+                [-8.092964999999936, 42.43318130100005],
+                [-8.092723598999953, 42.43292000000008],
+                [-8.092503700999941, 42.43276560100003],
+                [-8.092117499999972, 42.432682501000045],
+                [-8.091908299999943, 42.43263500100005],
+                [-8.091685299999938, 42.432479801000056],
+                [-8.091623899999945, 42.43243700100004],
+                [-8.091436199999976, 42.43236570100004],
+                [-8.091278498999941, 42.43237700100008],
+                [-8.09117729999997, 42.43242100200007],
+                [-8.090216798999961, 42.43317410100008],
+                [-8.090009298999973, 42.43326840100008],
+                [-8.089911899999947, 42.43329610100005],
+                [-8.089724899999965, 42.43332390100005],
+                [-8.088678899999934, 42.433407000000045],
+                [-8.08825509999997, 42.43336350100003],
+                [-8.088100876999931, 42.43333978700008]
             ]
         },
-        "properties": {
-            "objectid_1": 1,
-            "objectid": 42533,
-            "ddtram_cod": 38517,
-            "ddcar_codi": "38517",
-            "ddcar_deno": "De Valverde de Leganés a BA-139 (Táliga)",
-            "ddtram_den": "De Valverde de Leganés a BA-139 (Táliga)",
-            "ddtram_tip": "Diputación Provincial o Foral",
-            "ddtram_tit": "Excma. Diputación Provincial de Badajoz",
-            "ddtram_t_1": "Carretera Convencional",
-            "ddtram_lon": 17.082000000000001,
-            "pk_ini": 0,
-            "pk_fin": 17.021000000000001,
-            "idtipovian": "Convencional (Red Local)",
-            "ddprov_pro": "Badajoz",
-            "ddcom_comu": "Extremadura",
-            "color": 0,
-            "ddcar_carr": "BA-147",
-            "pkinigis": 0,
-            "pkfingis": 17021,
-            "shape_length": 0.00048861940356070344,
-            "timetz": "13:00:00",
-            "timetz": "15:30:00",
-            "pk_inicio_tram_etp": 13.300000000000001,
-            "pk_fin_tram_etp": 16.300000000000001,
-            "tipo_vialidad": "Carretera normalizada",
-            "cod_vialidad": "RCL",
-            "geom": {
-                "type": "Feature",
-                "id": 1,
-                "geometry": {
-                    "type": "MultiLineString",
-                    "coordinates": [
-                        [
-                            [-7.00265888399997,38.558703309000066],
-                            [-7.002682199999981,38.55865920100007,
-                            [-7.002710471999933,38.55860974900003]
-                        ],
-                        [
-                            [-7.012950264999972,38.53243014700007],
-                            [-7.013053985999932,38.53233994800007]
-                        ],
-                        [
-                            [-7.013053985999932,38.53233994800007],
-                            [-7.012950264999972,38.53243014700007]
-                        ],
-                        [
-                            [-7.002710471999933,38.55860974900003],
-                            [-7.002682199999981,38.55865920100007],
-                            [-7.00265888399997,38.558703309000066]
-                        ]
-                    ]
-                }
-            },
-            "tsinicio": "2022-05-28T02:00:00",
-            "tsfin": "2022-05-28T02:00:00",
-            "evento": "CROSS TRAIL DEHESA Y TORO"
-        }
+        "tsinicio": "2022-05-07T02:00:00",
+        "tsfin": "2022-05-07T02:00:00",
+        "evento": "XXIII SUBIDA A SALETA",
+        "timestamp" : "2022-05-07T12:00:00"
     }
+}
 ]
 ```
 
