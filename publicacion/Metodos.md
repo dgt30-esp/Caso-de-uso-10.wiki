@@ -33,31 +33,33 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
   ]
   ```
   
-    **(*)= Campo requerido** TBD CHANGE MISSING
+    **(*)= Campo requerido**
     
-    · **actionId**:  TBD
+    · **(*)actionId** (string):  Identificador único del evento
     
-    · **timestamp**:  TBD
+    · **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
     
-    · **hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+    · **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
     
-    · **speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
+    · **(*)speed** (número decimal): Velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
     
-    · **beaconStart**:  TBD
+    · **(*)beaconStart**: Campo que contiene la información de los parámetros de la baliza inicial.
     
-    · **beaconId**:  TBD
-    
-    · **lon**:  TBD
-    
-    · **lat**:  TBD
+    · **(*)beaconId** (string): Identificador único de la baliza (por ejemplo, la MAC)
 
-    · **beaconEnd**:  TBD
+    · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+
+    · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+
+    · **(*)beaconEnd**:  Campo que contiene la información de los parámetros de la baliza final.
     
-    · **beaconId**:  TBD
-    
-    · **lon**:  TBD
-    
-    · **lat**:  TBD
+    · **(*)beaconId** (string): Identificador único de la baliza (por ejemplo, la MAC)
+
+    · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+
+    · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+
+**Nota**: Si contiene el campo beaconStart y beaconEnd corresponde a información dinámica, si solo contiene el campo beaconStart corresponde a información estática.
     
   
   #### Actualización de la información estática del progreso de un evento deportivo
@@ -86,22 +88,23 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
     
     **(*)= Campo requerido** TBD CHANGE MISSING
     
-    · **(*)actionId** (texto):  Identificador único del evento
+    · **(*)actionId** (string):  Identificador único del evento
     
-    · **timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
+    · **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
     
-    · **hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+    · **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
     
-    · **speed**:  TBD
+    · **(*)speed**(número decimal): Velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
     
-    · **beaconStart**:  TBD
+    · **(*)beaconStart**: Campo que contiene la información de los parámetros de la baliza inicial.
     
-    · **(*)beaconId** (texto): Identificador único de la baliza (por ejemplo, la MAC)
+    · **(*)beaconId** (string): Identificador único de la baliza (por ejemplo, la MAC)
 
     · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
     · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
+**Nota**: Si solo contiene el campo beaconStart corresponde a información estática, si contiene el campo beaconStart y beaconEnd corresponde a información dinámica.
 
 #### Publicación de la ubicación de un cono
 
@@ -111,9 +114,8 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
 
 - Respuesta:
   
-  ```json
-
-{
+      ```json
+    {
     "actionId": "{{$guid}}",
     "beaconId": "862506044003724",
     "beaconTypeId": 4,
@@ -125,13 +127,13 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
     "deviceTypeId": 3,
     "deviceUseTypeId": 3,
     "speed": 0
-}
+      }
+    }
+    ```
 
-  ```
+· **(*)actionId** (string): Identificador único del evento
 
-· **(*)actionId** (texto):  Identificador único del evento
-
-· **(*)beaconId** (texto): Identificador único de la baliza (por ejemplo, la MAC)
+· **(*)beaconId** (string): Identificador único de la baliza (por ejemplo, la MAC)
 
 · **(*)beaconTypeId** (número entero):  Identificador del tipo de baliza. El único posible valor es  /beaconTypes. 4= Unique
 
@@ -143,11 +145,11 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
 
 · **(*)vehicleTypeId** (número entero): Identificador del tipo de evento. Posibles valores en /eventTypes. 1 = VAC en camino, 2 = VAC en intervención, 3 = VAC intervención finalizada
 
-· **(*)hdop**:  valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+· **(*)hdop**:  Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
 
-· **(*)deviceTypeId**:  TBD
+· **(*)deviceTypeId**:  Identificador del tipo de dispositivo desde el que se envía la información. El valor es /DeviceTypes. 3= Cono.
 
-· **(*)deviceUseTypeId**:  TBD
+· **(*)deviceUseTypeId**:  Identificador del tipo de uso del dispositivo que envía la información. deviceUseTypeId =3 para infraestructura
 
 · **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
