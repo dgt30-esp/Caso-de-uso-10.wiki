@@ -111,23 +111,25 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
 
 - Respuesta:
   
-      ```json
-      {
-       "actionId": "{{$guid}}",
-       "beaconId": "862506044003724",
-       "beaconTypeId": 4,
-       "timestamp": "{{$isoTimestamp}}",
-       "lat": 41.456123,
-       "lon": 1.928123,
-       "vehicleTypeId": 0,
-       "hdop": 1,
-       "deviceTypeId": 3,
-       "deviceUseTypeId": 3,
-       "speed": 0
-       }
-    ```
-    
-  **(*)= Campo requerido**
+  ```json
+  {
+   "actionId": "{{$guid}}",
+   "beaconId": "862506044003724",
+   "beaconTypeId": 4,
+   "timestamp": "{{$isoTimestamp}}",
+   "lat": 41.456123,
+   "lon": 1.928123,
+   "vehicleTypeId": 0,
+   "hdop": 1,
+   "deviceTypeId": 3,
+   "deviceUseTypeId": 3,
+   "speed": 0
+   }
+  ```
+
+
+
+**(*)= Campo requerido**
 
 · **(*)actionId** (string): Identificador único del evento
 
