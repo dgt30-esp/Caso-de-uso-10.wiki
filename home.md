@@ -1,9 +1,10 @@
 El **caso de uso 10** está dedicado a la información relativa a eventos deportivos.
 
-Este caso de uso pretende recopilar y publicar la información de la localización en tiempo real de todos los eventos deportivos (competiciones ciclistas, eventos de atletismo en carretera, rallies, etc) que puedan afectar a la circulación y seguridad vial
-de los usuarios que transitan por las vías del territorio español.
+La DGT, con el servicio de balizamiento perimetral de eventos deportivos, recopila y publica la información de la localización en tiempo real de todos los eventos deportivos (competiciones ciclistas, eventos de atletismo en carretera, rallies, etc) que afectan a la circulación y seguridad vial de los usuarios que transitan por las vías del territorio español.
 
-La forma en que la información del vehículo especial llega al usuario final dependerá de la implementación que realice el agente/tercero que consuma la información de la plataforma DGT 3.0 y la publique al usuario a través del sistema de información del vehículo, aplicación móvil, etc.
+De esta forma el usuario planifica mejor sus desplazamientos, y considerar la opción del uso del transporte público que permite reducción de las emisiones contaminantes. 
+
+La información de balizamiento de los vehículos especiales que llega al usuario final dependerá de la implementación realizada por el agente/tercero que consume la información de la plataforma DGT 3.0 y la publica a través del sistema de información del vehículo, aplicación móvil u otros dispositivos.
 
 La plataforma cuenta con dos funcionalidades diferenciadas para la **publicación (envío)** y para la **suscripción (recepción)** de información. La primera es a través de una API REST y la segunda a través de un servicio MQTT en tiempo real.
 
