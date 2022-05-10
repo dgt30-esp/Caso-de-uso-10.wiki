@@ -199,6 +199,9 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **evento** (número entero): Denominación del evento resuelto en DGT
 
+- **timestamp** (string): Fecha y hora de última actualización de la información.
+
+
 Ver más información y un ejemplo de conexión [aquí](https://gitlab.cs.cmobility30.es/dgt3.0_esp/general/-/wikis/MQTT).
 
 **Nota:** *La información que se está publicando en el entorno de desarrollo es una simulación con información no real que va cambiando a lo largo del día, de forma que se pueda probar la interface de consumo.*
