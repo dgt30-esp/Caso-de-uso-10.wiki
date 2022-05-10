@@ -112,7 +112,7 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
 - Respuesta:
   
   ```json
-  [
+
 {
     "actionId": "{{$guid}}",
     "beaconId": "862506044003724",
@@ -126,7 +126,7 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
     "deviceUseTypeId": 3,
     "speed": 0
 }
-  ]
+
   ```
 
 · **(*)actionId** (texto):  Identificador único del evento
