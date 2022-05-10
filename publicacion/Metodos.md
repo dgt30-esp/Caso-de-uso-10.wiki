@@ -128,26 +128,26 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
   ]
   ```
 
-· **actionId**:  TBD
+· **(*)actionId**(texto):  Identificador único del evento
 
-· **beaconId**: TBD
+· **(*)beaconId**(texto): Identificador único de la baliza (por ejemplo, la MAC)
 
-· **beaconTypeId**:  TBD
+· **(*)beaconTypeId**(número entero):  Identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Vehicle, 2 = Mobile
 
-· **(*)timestamp**: Fecha de actualización de la información.
+· **(*)timestamp**(Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
 
-· **lat**:  TBD
+· **(*)lat**(número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-· **lon**:  TBD
+· **(*)lon**(número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-· **vehicleTypeId**:  TBD
+· **(*)vehicleTypeId**(número entero): Identificador del tipo de evento. Posibles valores en /eventTypes. 1 = VAC en camino, 2 = VAC en intervención, 3 = VAC intervención finalizada
 
-· **hdop**:  TBD
+· **(*)hdop**:  valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
 
-· **deviceTypeId**:  TBD
+· **(*)deviceTypeId**:  TBD
 
-· **deviceUseTypeId**:  TBD
+· **(*)deviceUseTypeId**:  TBD
 
-· **speed**: TBD
+· **(*)speed**(número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
 #### 
