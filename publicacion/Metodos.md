@@ -113,19 +113,19 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
   
   ```json
   [
-      {
-      "actionId": "{{$guid}}",
-      "beaconId": "862506044003724",
-      "beaconTypeId": 1,
-      "timestamp": "{{$isoTimestamp}}",
-      "lat": 41.456123,
-      "lon": 1.928123,
-      "vehicleTypeId": 0,
-      "hdop": 1,
-      "deviceTypeId": 3,
-      "deviceUseTypeId": 3,
-      "speed": 0
-       }
+{
+    "actionId": "{{$guid}}",
+    "beaconId": "862506044003724",
+    "beaconTypeId": 4,
+    "timestamp": "{{$isoTimestamp}}",
+    "lat": 41.456123,
+    "lon": 1.928123,
+    "vehicleTypeId": 0,
+    "hdop": 1,
+    "deviceTypeId": 3,
+    "deviceUseTypeId": 3,
+    "speed": 0
+}
   ]
   ```
 
@@ -133,7 +133,7 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
 
 · **(*)beaconId** (texto): Identificador único de la baliza (por ejemplo, la MAC)
 
-· **(*)beaconTypeId** (número entero):  Identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Vehicle, 2 = Mobile
+· **(*)beaconTypeId** (número entero):  Identificador del tipo de baliza. El único posible valor es  /beaconTypes. 4= Unique
 
 · **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
 
