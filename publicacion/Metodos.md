@@ -1,14 +1,26 @@
-Estos *endpoints* son métodos del caso de uso que tienen el objetivo de publicar  información relativa a los eventos deportivos y la publicación de la información de conos.
+Este caso de uso dispone de una API REST para la publicación (envío) de los datos existen tres tipos de publicadores:
 
-#### Actualización de la información dinámica del progreso de un evento deportivo
+1. El primero de ellos es TRAZA encargado de la creación y eliminación de los planes con las pruebas deportivas junto con sus recorridos y características. 
+
+2. El segundo son los Organizadores del Evento que utilizando las señales V2, indican la situación en tiempo real de la prueba. 
+
+3. Por último los dispositivos repartidos en la prueba, conos, que indican los diferentes cortes de carreteras que afectan a la prueba en cuestión.
+
+A continuación se describe la información para los publicadores (2) y (3): 
+
+#### Metodos requeridos para la integración con señales V2
+
+##### Actualización de la información dinámica del progreso de un evento deportivo
 
 El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento deportivo. Se puede diferenciar la información **dinámica** a diferencia de la estática **contiene el campo beaconStart y beaconEnd**.
+
+Información sobre el ***endpoint***:
 
 - Method: POST
 
 - URL: {baseUrl}/v1/tracking/event
 
-- Actualiza los datos dinámicos del evento deportivo
+- Respuesta:
   
   ```json
   [
@@ -57,11 +69,13 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
   
     · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-**Nota**: Si contiene el campo beaconStart y beaconEnd corresponde a información dinámica, si solo contiene el campo beaconStart corresponde a información estática.
+**Nota**: *Si contiene el campo beaconStart y beaconEnd corresponde a información dinámica, si solo contiene el campo beaconStart corresponde a información estática.*
 
-#### Actualización de la información estática del progreso de un evento deportivo
+##### Actualización de la información estática del progreso de un evento deportivo
 
   El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento. Se puede diferenciar la información **estática** se enviará el siguiente body que a diferencia del dinámico **no contiene el campo beaconEnd**.
+
+Información sobre el ***endpoint***:
 
 - Method: POST
 
@@ -101,13 +115,19 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
   
   · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-**Nota**: Si solo contiene el campo beaconStart corresponde a información estática, si contiene el campo beaconStart y beaconEnd corresponde a información dinámica.
+**Nota**: *Si solo contiene el campo beaconStart corresponde a información estática, si contiene el campo beaconStart y beaconEnd corresponde a información dinámica.*
 
-#### Publicación de la ubicación de un cono
+#### Metodos requeridos para la integración de conos conectados
+
+##### Publicación de la ubicación de un cono
+
+Los conos se utilizan para cortar las diferentes carreteras que hay en el perímetro de la prueba deportiva. El cono enviará su posicionamiento cada cierto periodo de tiempo. Una vez el cono se desactiva significa que la carretera ha quedado liberada y se puede restablecer la circulación por la misma.
+
+Información sobre el ***endpoint***:
 
 - Method: POST
 
-- URL: {baseUrl}/v1/events
+- URL: {baseUrl}/v1/cone/events
 
 - Respuesta:
   
@@ -126,8 +146,6 @@ El evento es la parte principal de esta API de ingesta de datos. Con este evento
    "speed": 0
    }
   ```
-
-
 
 **(*)= Campo requerido**
 
