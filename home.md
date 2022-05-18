@@ -67,7 +67,9 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
         ]
     },
     "properties": {
-        "objectid_1": 1,
+        "idEvento": 1,
+        "idEtapa": 123,
+        "objectid_1": 123123,
         "objectid": 63993,
         "ddtram_cod": 58651,
         "ddcar_codi": "58312",
@@ -145,7 +147,11 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **properties**: Propiedades del schema para la publicación de eventos deportivos.
 
-- **objectid_1**(integer): Identificador del TramoEtapa
+- **idEvento**(integer): Identificador del evento deportivo
+
+- **idEtapa**(integer): Identificador de la etapa, esta pertence a un evento deportivo concreto (idEvento)
+
+- **objectid_1**(integer): Identificador del TramoEtapa, cada tramo pertenece a una etapa concreta
 
 - **objectid**(integer): Identificador del objeto según GIS.
 
