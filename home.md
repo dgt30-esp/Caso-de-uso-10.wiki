@@ -259,13 +259,17 @@ Estos errores tendrán tres categorías principales:
   | 12   | Access denied role                                                  |
   | 13   | Unique key violated                                                 |
   | 14   | There is an error in one or more elements                           |
-  | 14   | There is an error in one or more elements                           |
-  | 14   | There is an error in one or more elements                           |
-  | 14   | There is an error in one or more elements                           |
-  | 14   | There is an error in one or more elements                           |
-  | 14   | There is an error in one or more elements                           |
-  | 14   | There is an error in one or more elements                           |
-  | 14   | There is an error in one or more elements                           |
+  | 15   | Invalid GeoJson                                                     |
+  | 16   | GeoJson does not belong to municipality                             |
+  | 17   | TimestampStart should be future                                     |
+  | 18   | TimestampEnd should be future                                       |
+  | 19   | TimestampStart should be before TimestampEnd                        |
+  | 20   | The type is not a cone                                              |
+  | 21   | Cone use type has to be Infrastructure                              |
+  | 22   | Cone vehicle type has to be None                                    |
+  | 23   | The beacon type must have value 4 (Unique)                          |
+  | 24   | The plan requested to track was not found                           |
+  | 25   | The event requested to track has not started yet or has already finished  |
 
 En el caso de obtener un *error 3 - Missing required property* la respuesta obtenida tendrá un valor en el *message* que nos indicará los campos que faltan por enviar:
 
@@ -283,4 +287,4 @@ En el caso de obtener un *error 3 - Missing required property* la respuesta obte
   
   | Code | Message        |
   | ---- | -------------- |
-  | 15   | Internal error |
+  | 26   | Internal error |
