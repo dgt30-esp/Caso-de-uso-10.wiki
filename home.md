@@ -145,12 +145,12 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **properties**: Propiedades del schema para la publicación de eventos deportivos.
 
-- **idEvento**(integer): Identificador del evento deportivo
+- **(*)eventoId** (integer):Identificador del evento deportivo
 
-- **idEtapa**(integer): Identificador de la etapa, esta pertence a un evento deportivo concreto (idEvento)
+- **(*)etapaId** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
 
-- **objectid_1**(integer): Identificador del TramoEtapa, cada tramo pertenece a una etapa concreta
-
+- **(*)objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**etapaId**_.
+  
 - **objectid**(integer): Identificador del objeto según GIS.
 
 - **ddtram_cod**(int): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)"
@@ -258,6 +258,13 @@ Estos errores tendrán tres categorías principales:
   | 11   | Missing request header                                              |
   | 12   | Access denied role                                                  |
   | 13   | Unique key violated                                                 |
+  | 14   | There is an error in one or more elements                           |
+  | 14   | There is an error in one or more elements                           |
+  | 14   | There is an error in one or more elements                           |
+  | 14   | There is an error in one or more elements                           |
+  | 14   | There is an error in one or more elements                           |
+  | 14   | There is an error in one or more elements                           |
+  | 14   | There is an error in one or more elements                           |
   | 14   | There is an error in one or more elements                           |
 
 En el caso de obtener un *error 3 - Missing required property* la respuesta obtenida tendrá un valor en el *message* que nos indicará los campos que faltan por enviar:
