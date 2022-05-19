@@ -153,7 +153,7 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
   
 - **objectid**(integer): Identificador del objeto según GIS.
 
-- **ddtram_cod**(int): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)"
+- **ddtram_cod**(int): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)
 
 - **ddcar_codi**(string): Identificador de la carretera en BDC (Base de Datos de Carreteras)
 
