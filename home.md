@@ -145,11 +145,11 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **properties**: Propiedades del schema para la publicación de eventos deportivos.
 
-- **(*)eventoId** (integer):Identificador del evento deportivo
+- **eventoId** (integer):Identificador del evento deportivo
 
-- **(*)etapaId** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
+- **etapaId** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
 
-- **(*)objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**etapaId**_.
+- **objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**etapaId**_.
   
 - **objectid**(integer): Identificador del objeto según GIS.
 
