@@ -143,8 +143,6 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
   
   - **coordinates**: Colección de coordenadas del rutómetro.
 
-- **timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el parking se ha actualizado por última vez. Es necesario que no sea un timestamp futuro con respecto a la hora UTC actual. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
-
 - **properties**: Propiedades del schema para la publicación de eventos deportivos.
 
 - **idEvento**(integer): Identificador del evento deportivo
