@@ -28,10 +28,10 @@ Información sobre el ***endpoint***:
     "beaconId": "cff92179-dc0a-47da-bd9e-5e9c5b14d251",
     "beaconTypeId": 1,
     "timestamp": "2021-03-15T13:34:00.000Z",
-    "hdop" : 5,
-    "speed": 1.0,
     "lon" : "-7.009654361999935",
-    "lat" : "38.52736428400004"
+    "lat" : "38.52736428400004",
+    "hdop" : 5,
+    "speed": 1.0
 }
 ```
   
@@ -44,14 +44,15 @@ Información sobre el ***endpoint***:
   - **(*) beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End. Los valores (3 = Intermediate y 4 = Unique) no aplican en este tipo de evento. 
   
   - **(*) timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
+
+  - **(*) lon** (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  
+  - **(*) lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
   
   - **(*) hdop** (número entero): valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
   
   - **(*) speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
-  - **(*) lon** (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
-  
-  - **(*) lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
 **Nota**: _Para identificar un evento que requiere un seguimiento dinámico (tipo de seguimiento que requiere dos balizas), cada una deberá ser identificada con su respectiva posición en la prueba:_
 -  _Si la baliza está en el vehículo de cabeza, el valor del campo **beaconTypeId** será 1= Start._
@@ -75,10 +76,10 @@ Información sobre el ***endpoint***:
     "beaconId": "cff92179-dc0a-47da-bd9e-5e9c5b14d251",
     "beaconTypeId": 1,
     "timestamp": "2021-03-15T13:34:00.000Z",
-    "hdop" : 5,
-    "speed": 1.0,
     "lon" : "-7.009654361999935",
-    "lat" : "38.52736428400004"
+    "lat" : "38.52736428400004",
+    "hdop" : 5,
+    "speed": 1.0
 }
 ```
   
@@ -91,14 +92,15 @@ Información sobre el ***endpoint***:
   - **(*)beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End. Los valores (3 = Intermediate y 4 = Unique) no aplican en este tipo de evento. 
   
   - **(*)timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
+
+  - **(*)lon** (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  
+  - **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
   
   - **(*)hdop** (número entero): valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
   
   - **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
-  - **(*)lon** (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
-  
-  - **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
 **Nota**: *_Para identificar un evento que requiere un seguimiento estático (tipo de seguimiento que requiere una única baliza), esta deberá ser identificada con un valor del campo **beaconTypeId** de 1= Start._*
 
