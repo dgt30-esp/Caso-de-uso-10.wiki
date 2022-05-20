@@ -37,25 +37,25 @@ Información sobre el ***endpoint***:
   
   **\* = Campo requerido**
   
-  - actionId * (texto): identificador único del evento
+  - **(*) actionId** (texto): identificador único del evento
   
-  - beaconId * (texto): identificador único de la baliza (por ejemplo, la MAC)
+  - **(*) beaconId** (texto): identificador único de la baliza (por ejemplo, la MAC)
   
-  - beaconTypeId * (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End, 4 = Unique. El valor (3 = Intermediate) no aplica en este caso de uso. 
+  - **(*) beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End, 4 = Unique. El valor (3 = Intermediate) no aplica en este caso de uso. 
   
-  - timestamp * (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
+  - **(*) timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
   
-  - hdop * (número entero): valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+  - **(*) hdop** (número entero): valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
   
-  - speed * (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
+  - **(*) speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
-  - lon * (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  - **(*) lon** (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
   
-  - lat * (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  - **(*) lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-**Nota**: *Para identificar un evento que requiere un seguimiento dinámico (tipo de seguimiento que requiere dos balizas), cada una deberá ser identificada con su respectiva posición en la prueba:
+**Nota**: _Para identificar un evento que requiere un seguimiento dinámico (tipo de seguimiento que requiere dos balizas), cada una deberá ser identificada con su respectiva posición en la prueba:
 -  Si la baliza está en el vehículo de cabeza, el valor del campo **beaconTypeId** será 1= Start.
--  Si la baliza está en el vehículo de cola, el valor del campo **beaconTypeId** será 2= End.*
+-  Si la baliza está en el vehículo de cola, el valor del campo **beaconTypeId** será 2= End._
 
 ##### Actualización de la información estática del progreso de un evento deportivo
 
@@ -69,7 +69,7 @@ Información sobre el ***endpoint***:
 
 - Actualiza los datos de información estática de un plan deportivo
   
-  ```json
+```json
 {
     "actionId": "CLI_235",
     "beaconId": "cff92179-dc0a-47da-bd9e-5e9c5b14d251",
@@ -80,27 +80,27 @@ Información sobre el ***endpoint***:
     "lon" : "-7.009654361999935",
     "lat" : "38.52736428400004"
 }
-  ```
- 
+```
+  
   **\* = Campo requerido**
   
-  - actionId * (texto): identificador único del evento
+  - **(*)actionId** (texto): identificador único del evento
   
-  - beaconId * (texto): identificador único de la baliza (por ejemplo, la MAC)
+  - **(*)beaconId** (texto): identificador único de la baliza (por ejemplo, la MAC)
   
-  - beaconTypeId * (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End, 4 = Unique. El valor (3 = Intermediate) no aplica en este caso de uso. 
+  - **(*)beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End, 4 = Unique. El valor (3 = Intermediate) no aplica en este caso de uso. 
   
-  - timestamp * (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
+  - **(*)timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
   
-  - hdop * (número entero): valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+  - **(*)hdop** (número entero): valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
   
-  - speed * (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
+  - **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
-  - lon * (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  - **(*)lon** (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
   
-  - lat * (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  - **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-**Nota**: *Para identificar un evento que requiere un seguimiento estático (tipo de seguimiento que requiere una única baliza), esta deberá ser identificada con un valor del campo **beaconTypeId** de 1= Start.*
+**Nota**: *_Para identificar un evento que requiere un seguimiento estático (tipo de seguimiento que requiere una única baliza), esta deberá ser identificada con un valor del campo **beaconTypeId** de 1= Start._*
 
 #### Metodos requeridos para la integración de conos conectados
 
@@ -146,7 +146,7 @@ Información sobre el ***endpoint***:
 
 · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-· **(*)vehicleTypeId** (número entero): Identificador del tipo de evento. Posibles valores en /eventTypes. 1 = VAC en camino, 2 = VAC en intervención, 3 = VAC intervención finalizada
+· **(*)vehicleTypeId** (número entero): Identificador del tipo de vehículo. Para este caso de uso el único valor que aplica dentro de los posibles valores en /eventTypes es** 0= None**.
 
 · **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
 
