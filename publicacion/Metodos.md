@@ -31,7 +31,7 @@ Información sobre el ***endpoint***:
     "lon" : "-7.009654361999935",
     "lat" : "38.52736428400004",
     "hdop" : 5,
-    "speed": 1.0
+    "speed": 50
 }
 ```
   
@@ -79,7 +79,7 @@ Información sobre el ***endpoint***:
     "lon" : "-7.009654361999935",
     "lat" : "38.52736428400004",
     "hdop" : 5,
-    "speed": 1.0
+    "speed": 50
 }
 ```
   
