@@ -20,7 +20,7 @@ Información sobre el ***endpoint***:
 
 - URL: {baseUrl}/v1/tracking/event
 
-- Respuesta:
+- Body:
   
 ```json
 {
@@ -67,7 +67,7 @@ Información sobre el ***endpoint***:
 
 - URL: {baseUrl}/v1/tracking/event
 
-- Actualiza los datos de información estática de un plan deportivo
+- Body:
   
 ```json
 {
@@ -114,7 +114,7 @@ Información sobre el ***endpoint***:
 
 - URL: {baseUrl}/v1/cone/events
 
-- Respuesta:
+- Body:
   
 ```json
   {
