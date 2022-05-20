@@ -116,7 +116,7 @@ Información sobre el ***endpoint***:
 
 - Respuesta:
   
-  ```json
+```json
   {
    "actionId": "{{$guid}}",
    "beaconId": "862506044003724",
