@@ -53,9 +53,9 @@ Información sobre el ***endpoint***:
   
   - **(*) lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-**Nota**: _Para identificar un evento que requiere un seguimiento dinámico (tipo de seguimiento que requiere dos balizas), cada una deberá ser identificada con su respectiva posición en la prueba:
--  Si la baliza está en el vehículo de cabeza, el valor del campo **beaconTypeId** será 1= Start.
--  Si la baliza está en el vehículo de cola, el valor del campo **beaconTypeId** será 2= End._
+**Nota**: _Para identificar un evento que requiere un seguimiento dinámico (tipo de seguimiento que requiere dos balizas), cada una deberá ser identificada con su respectiva posición en la prueba:_
+-  _Si la baliza está en el vehículo de cabeza, el valor del campo **beaconTypeId** será 1= Start._
+-  _Si la baliza está en el vehículo de cola, el valor del campo **beaconTypeId** será 2= End._
 
 ##### Actualización de la información estática del progreso de un evento deportivo
 
@@ -146,7 +146,7 @@ Información sobre el ***endpoint***:
 
 · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-· **(*)vehicleTypeId** (número entero): Identificador del tipo de vehículo. Para este caso de uso el único valor que aplica dentro de los posibles valores en /eventTypes es** 0= None**.
+· **(*)vehicleTypeId** (número entero): Identificador del tipo de vehículo. Para este caso de uso el único valor que aplica dentro de los posibles valores en /eventTypes es ** 0= None** .
 
 · **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
 
