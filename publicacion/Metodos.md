@@ -41,7 +41,7 @@ Información sobre el ***endpoint***:
   
   - **(*) beaconId** (texto): identificador único de la baliza (por ejemplo, la MAC)
   
-  - **(*) beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End, 4 = Unique. El valor (3 = Intermediate) no aplica en este caso de uso. 
+  - **(*) beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End. Los valores (3 = Intermediate y 4 = Unique) no aplican en este tipo de evento. 
   
   - **(*) timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
   
@@ -88,7 +88,7 @@ Información sobre el ***endpoint***:
   
   - **(*)beaconId** (texto): identificador único de la baliza (por ejemplo, la MAC)
   
-  - **(*)beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End, 4 = Unique. El valor (3 = Intermediate) no aplica en este caso de uso. 
+  - **(*)beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End. Los valores (3 = Intermediate y 4 = Unique) no aplican en este tipo de evento. 
   
   - **(*)timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
   
