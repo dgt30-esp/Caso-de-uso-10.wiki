@@ -22,7 +22,7 @@ Información sobre el ***endpoint***:
 
 - Respuesta:
   
-  ```json
+```json
 {
     "actionId": "CLI_235",
     "beaconId": "cff92179-dc0a-47da-bd9e-5e9c5b14d251",
@@ -33,7 +33,7 @@ Información sobre el ***endpoint***:
     "lon" : "-7.009654361999935",
     "lat" : "38.52736428400004"
 }
-  ```
+```
   
   **\* = Campo requerido**
   
@@ -130,7 +130,7 @@ Información sobre el ***endpoint***:
    "deviceUseTypeId": 3,
    "speed": 0
    }
-  ```
+```
 
 **(*)= Campo requerido**
 
