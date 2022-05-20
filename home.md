@@ -133,11 +133,11 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
 ]
 ```
 
-Schema para publicación de eventos deportivos a través de la plataforma DGT 3.0. Publica la información geométrica del evento junto con sus carreteras, pk y horarios de paso:
+Descripción de los campos para el CU de eventos deportivos a través de la plataforma DGT 3.0. Publica la información geométrica del evento junto con sus carreteras, pk y horarios de paso:
 
 - **type** (string): identificador del Feature.
 
-- **geometry**: Colección de geometrias de cada tramo etapa de TR10. Representacion geometrica con  las coordenadas.
+- **geometry**: Colección de coordenadas que representan el resultado de realizar el seguimiento de una prueba deportiva. Esta colección de coordenadas estará contenida en la colección representada por el campo _geom_ de este mismo documento JSON
   
   - **type**(string): identificador del tipo de geometría.
   
@@ -201,7 +201,7 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **cod_vialidad**(string): Código identificativo de la vialidad por la que se ve afectado el tramo
 
-- **geom**(string): Colección de coordenadas del rutometro.
+- **geom**(string): Colección de coordenadas que representan la ruta total del tramo sobre el que se está haciendo el seguimiento.
 
 - **tsinicio**(ZonedDateTime): Fecha de inicio de la prueba. 
 
