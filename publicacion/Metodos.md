@@ -118,10 +118,10 @@ Información sobre el ***endpoint***:
   
 ```json
   {
-   "actionId": "{{$guid}}",
+   "actionId": "CLI_123",
    "beaconId": "862506044003724",
    "beaconTypeId": 4,
-   "timestamp": "{{$isoTimestamp}}",
+   "timestamp": "2021-03-15T13:34:00.000Z",
    "lat": 41.456123,
    "lon": 1.928123,
    "vehicleTypeId": 0,
