@@ -1,18 +1,14 @@
-Este caso de uso dispone de una API REST para la publicación (envío) de los datos existen tres tipos de publicadores:
+Este caso de uso dispone de una API REST para la publicación (envío) de los datos existen dos tipos de publicadores:
 
-1. El primero de ellos es TRAZA encargado de la creación y eliminación de los planes con las pruebas deportivas junto con sus recorridos y características. 
+1. Los Organizadores del Evento que utilizando las señales V2, indican la situación en tiempo real de la prueba. 
 
-2. El segundo son los Organizadores del Evento que utilizando las señales V2, indican la situación en tiempo real de la prueba. 
-
-3. Por último los dispositivos repartidos en la prueba, conos, que indican los diferentes cortes de carreteras que afectan a la prueba en cuestión.
-
-A continuación se describe la información para los publicadores (2) y (3): 
+2. Los dispositivos repartidos en la prueba, conos, que indican los diferentes cortes de carreteras que afectan a la prueba en cuestión.
 
 ## Metodos requeridos para la integración con señales V2
 
 ### Actualización de la información dinámica del progreso de un evento deportivo
 
-El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento deportivo. La información se enviará con formato del siguiente body con los siguientes campos:
+El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento deportivo. La información se enviará con los siguientes campos en el formato siguiente:
 
 Información sobre el ***endpoint***:
 
@@ -60,7 +56,7 @@ Información sobre el ***endpoint***:
 
 ### Actualización de la información estática del progreso de un evento deportivo
 
-  El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** a medida que se complete el evento. La información se enviará con formato del siguiente body con los siguientes campos:
+  El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** a medida que se complete el evento. La información se enviará con los siguientes campos en el formato siguiente:
 
 Información sobre el ***endpoint***:
 
@@ -102,7 +98,7 @@ Información sobre el ***endpoint***:
   - **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
 
-**Nota**: *_Para identificar un evento que requiere un seguimiento estático (tipo de seguimiento que requiere una única baliza), esta deberá ser identificada con un valor del campo **beaconTypeId** de 1= Start._*
+**Nota**: *_Para identificar un evento que requiere un seguimiento estático (tipo de seguimiento que requiere una única baliza), la baliza deberá ser identificada con un valor del campo **beaconTypeId** de 1= Start._*
 
 ## Metodos requeridos para la integración de conos conectados
 
