@@ -31,7 +31,7 @@ Este caso de uso dispone de una API REST para la publicación (envío) de los da
 
 - Información relativa al detalles de las tablas maestras:
 
-> [Tablas maestras](publicacion/Tablas)
+> [Tablas maestras](publicacion/Tablas-Maestras)
 
 ## Suscripción
 
