@@ -1,4 +1,4 @@
-Estos endpoints devuelven la información sobre los tipos de datos que pueden conformar el evento.
+Este endpoint devuelve la información sobre los tipos de datos que pueden conformar el evento.
 
 #### Tipos de Baliza
 
