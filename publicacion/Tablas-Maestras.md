@@ -12,36 +12,15 @@ Estos endpoints devuelven la información sobre los tipos de datos que pueden co
   [
       {
           "id": 1,
-          "name": "Vehicle"
+          "name": "Start"
       },
       {
           "id": 2,
-          "name": "Mobile"
-      }
-  ]
-  ```
-
-#### Tipos de Evento
-
-- Method: GET
-
-- URL: {baseUrl}/masterTables/v1/**eventTypes**
-
-- Devuelve lista de elementos (id, name)
-  
-  ```json
-  [
-      {
-          "id": 1,
-          "name": "VAC en camino"
+          "name": "End"
       },
       {
-          "id": 2,
-          "name": "VAC en intervención"
-      },
-      {
-          "id": 3,
-          "name": "VAC intervención finalizada"
+          "id": 4,
+          "name": "Unique"
       }
   ]
   ```
