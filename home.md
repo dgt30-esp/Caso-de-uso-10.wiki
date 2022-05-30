@@ -29,6 +29,9 @@ Este caso de uso dispone de una API REST para la publicación (envío) de los da
 
 > [Metodos de publicación](publicacion/Metodos)
 
+- Información relativa al detalles de las tablas maestras:
+
+> [Tablas maestras](publicacion/Tablas)
 
 ## Suscripción
 
