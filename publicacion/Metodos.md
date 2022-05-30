@@ -1,18 +1,14 @@
-Este caso de uso dispone de una API REST para la publicación (envío) de los datos existen tres tipos de publicadores:
+Este caso de uso dispone de una API REST para la publicación (envío) de los datos existen dos tipos de publicadores:
 
-1. El primero de ellos es TRAZA encargado de la creación y eliminación de los planes con las pruebas deportivas junto con sus recorridos y características. 
+1. Los Organizadores del Evento que utilizando las señales V2, indican la situación en tiempo real de la prueba. 
 
-2. El segundo son los Organizadores del Evento que utilizando las señales V2, indican la situación en tiempo real de la prueba. 
+2. Los dispositivos repartidos en la prueba, conos, que indican los diferentes cortes de carreteras que afectan a la prueba en cuestión.
 
-3. Por último los dispositivos repartidos en la prueba, conos, que indican los diferentes cortes de carreteras que afectan a la prueba en cuestión.
+## Metodos requeridos para la integración con señales V2
 
-A continuación se describe la información para los publicadores (2) y (3): 
+### Actualización de la información dinámica del progreso de un evento deportivo
 
-#### Metodos requeridos para la integración con señales V2
-
-##### Actualización de la información dinámica del progreso de un evento deportivo
-
-El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento deportivo. Se puede diferenciar la información **dinámica** a diferencia de la estática **contiene el campo beaconStart y beaconEnd**.
+El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento deportivo. La información se enviará con los siguientes campos en el formato siguiente:
 
 Información sobre el ***endpoint***:
 
@@ -20,60 +16,47 @@ Información sobre el ***endpoint***:
 
 - URL: {baseUrl}/v1/tracking/event
 
-- Respuesta:
+- Body:
   
-  ```json
-  [
-   {
-    "actionId": "1",
-    "timestamp": "2000-12-12T15:00:00",
-    "hdop" : "",
-    "speed": "",
-    "beaconStart" : {
-          "beaconId" : "1",
-          "lon" : "-8.103828007999937",
-          "lat" : "42.437257490000036"
-      },
-    "beaconEnd" : {
-        "beaconId" : "1",
-          "lon" : "-8.103828007999937",
-          "lat" : "42.437257490000036"
-    }
-  }
-  ]
-  ```
+```json
+{
+    "actionId": "CLI_235",
+    "beaconId": "cff92179-dc0a-47da-bd9e-5e9c5b14d251",
+    "beaconTypeId": 1,
+    "timestamp": "2021-03-15T13:34:00.000Z",
+    "lon" : "-7.009654361999935",
+    "lat" : "38.52736428400004",
+    "hdop" : 5,
+    "speed": 50
+}
+```
   
-    **(*)= Campo requerido**
+  **\* = Campo requerido**
   
-    · **(*)actionId** (string):  Identificador único del evento
+  - **(*) actionId** (texto): identificador único del evento
   
-    · **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
+  - **(*) beaconId** (texto): identificador único de la baliza (por ejemplo, la MAC)
   
-    · **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+  - **(*) beaconTypeId** (número entero): identificador del tipo de baliza. Posibles valores en /beaconTypes. 1 = Start, 2 = End. Los valores (3 = Intermediate y 4 = Unique) no aplican en este tipo de evento. 
   
-    · **(*)speed** (número decimal): Velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
-  
-    · **(*)beaconStart**: Campo que contiene la información de los parámetros de la baliza inicial.
-  
-    · **(*)beaconId** (string): Identificador único de la baliza (por ejemplo, la MAC)
-  
-    · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
-  
-    · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
-  
-    · **(*)beaconEnd**:  Campo que contiene la información de los parámetros de la baliza final.
-  
-    · **(*)beaconId** (string): Identificador único de la baliza (por ejemplo, la MAC)
-  
-    · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
-  
-    · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  - **(*) timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
 
-**Nota**: *Si contiene el campo beaconStart y beaconEnd corresponde a información dinámica, si solo contiene el campo beaconStart corresponde a información estática.*
+  - **(*) lon** (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  
+  - **(*) lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  
+  - **(*) hdop** (número entero): valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+  
+  - **(*) speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
-##### Actualización de la información estática del progreso de un evento deportivo
 
-  El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información dinámica del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** de los coches escoltas situados en la cabeza y la cola del evento. Se puede diferenciar la información **estática** se enviará el siguiente body que a diferencia del dinámico **no contiene el campo beaconEnd**.
+**Nota**: _Para identificar un evento que requiere un seguimiento dinámico (tipo de seguimiento que requiere dos balizas), cada una deberá ser identificada con su respectiva posición en la prueba:_
+-  _Si la baliza está en el vehículo de cabeza, el valor del campo **beaconTypeId** será 1= Start._
+-  _Si la baliza está en el vehículo de cola, el valor del campo **beaconTypeId** será 2= End._
+
+### Actualización de la información estática del progreso de un evento deportivo
+
+  El evento es la parte principal de esta API de ingesta de datos. Con este evento se podrá actualizar la información del evento deportivo. Con ella se actualizará la información **recibida por las señales V2** a medida que se complete el evento. La información se enviará con los siguientes campos en el formato siguiente:
 
 Información sobre el ***endpoint***:
 
@@ -81,45 +64,45 @@ Información sobre el ***endpoint***:
 
 - URL: {baseUrl}/v1/tracking/event
 
-- Actualiza los datos de información estática de un plan deportivo
+- Body:
   
-  ```json
-  {
-    "actionId": "1",
-    "timestamp": "2000-12-12T15:00:00",
-    "hdop": "",
-    "speed": "",
-    "beaconStart": {
-      "beaconId": "1",
-      "lon": "-8.103828007999937",
-      "lat": "42.437257490000036"
-    }
-  }
-  ```
+```json
+{
+    "actionId": "CLI_235",
+    "beaconId": "cff92179-dc0a-47da-bd9e-5e9c5b14d251",
+    "beaconTypeId": 1,
+    "timestamp": "2021-03-15T13:34:00.000Z",
+    "lon" : "-7.009654361999935",
+    "lat" : "38.52736428400004",
+    "hdop" : 5,
+    "speed": 50
+}
+```
   
-  **(*)= Campo requerido**
+  **\* = Campo requerido**
   
-  · **(*)actionId** (string):  Identificador único del evento
+  - **(*)actionId** (texto): identificador único del evento
   
-  · **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
+  - **(*)beaconId** (texto): identificador único de la baliza (por ejemplo, la MAC)
   
-  · **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+  - **(*)beaconTypeId** (número entero): identificador del tipo de baliza. El unicó posible valor es beaconType/ 4=Unique. El resto de valores no aplican para este método de seguimiento. 
   
-  · **(*)speed**(número decimal): Velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
-  
-  · **(*)beaconStart**: Campo que contiene la información de los parámetros de la baliza inicial.
-  
-  · **(*)beaconId** (string): Identificador único de la baliza (por ejemplo, la MAC)
-  
-  · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
-  
-  · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  - **(*)timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
 
-**Nota**: *Si solo contiene el campo beaconStart corresponde a información estática, si contiene el campo beaconStart y beaconEnd corresponde a información dinámica.*
+  - **(*)lon** (número decimal): longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  
+  - **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
+  
+  - **(*)hdop** (número entero): valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
+  
+  - **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
-#### Metodos requeridos para la integración de conos conectados
 
-##### Publicación de la ubicación de un cono
+**Nota**: *_Para identificar un evento que requiere un seguimiento estático (tipo de seguimiento que requiere una única baliza), la baliza deberá ser identificada con un valor del campo **beaconTypeId** de 1= Start._*
+
+## Metodos requeridos para la integración de conos conectados
+
+### Publicación de la ubicación de un cono
 
 Los conos se utilizan para cortar las diferentes carreteras que hay en el perímetro de la prueba deportiva. El cono enviará su posicionamiento cada cierto periodo de tiempo. Una vez el cono se desactiva significa que la carretera ha quedado liberada y se puede restablecer la circulación por la misma.
 
@@ -129,14 +112,14 @@ Información sobre el ***endpoint***:
 
 - URL: {baseUrl}/v1/cone/events
 
-- Respuesta:
+- Body:
   
-  ```json
+```json
   {
-   "actionId": "{{$guid}}",
+   "actionId": "CLI_123",
    "beaconId": "862506044003724",
    "beaconTypeId": 4,
-   "timestamp": "{{$isoTimestamp}}",
+   "timestamp": "2021-03-15T13:34:00.000Z",
    "lat": 41.456123,
    "lon": 1.928123,
    "vehicleTypeId": 0,
@@ -145,7 +128,7 @@ Información sobre el ***endpoint***:
    "deviceUseTypeId": 3,
    "speed": 0
    }
-  ```
+```
 
 **(*)= Campo requerido**
 
@@ -155,13 +138,13 @@ Información sobre el ***endpoint***:
 
 · **(*)beaconTypeId** (número entero):  Identificador del tipo de baliza. El único posible valor es  /beaconTypes. 4= Unique
 
-· **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
+· **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
 
 · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
 · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-· **(*)vehicleTypeId** (número entero): Identificador del tipo de evento. Posibles valores en /eventTypes. 1 = VAC en camino, 2 = VAC en intervención, 3 = VAC intervención finalizada
+· **(*)vehicleTypeId** (número entero): Identificador del tipo de vehículo. Para este caso de uso el único valor que aplica dentro de los posibles valores en /eventTypes es **0= None** .
 
 · **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
 
@@ -171,4 +154,3 @@ Información sobre el ***endpoint***:
 
 · **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
-#### 

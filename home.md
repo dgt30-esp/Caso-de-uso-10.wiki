@@ -1,12 +1,12 @@
 El **caso de uso 10** está dedicado a la información relativa a eventos deportivos.
 
-La DGT, con el servicio de balizamiento perimetral de eventos deportivos, recopila y publica la información de la localización en tiempo real de todos los eventos deportivos (competiciones ciclistas, eventos de atletismo en carretera, rallies, etc) que afectan a la circulación y seguridad vial de los usuarios que transitan por las vías del territorio español, el servicio TRAZA es el encargado de publicar el plan y el recorrido de dichos eventos. 
+La DGT, con el servicio de balizamiento perimetral de eventos deportivos, recopila y publica la información de la localización en tiempo real de todos los eventos deportivos (competiciones ciclistas, eventos de atletismo en carretera, rallies, etc) que afectan a la circulación y seguridad vial de los usuarios que transitan por las vías del territorio español. La creación, publicación y eliminación de los planes y los recorridos de dichos eventos se realizará a través de los sistemas de la DGT. 
 
 Se utilizarán balizas V-2 para realizar el seguimiento de los eventos y conos conectados que informarán de los distintos cortes de las carreteras en las inmediaciones del circuito para garantizar la seguridad. De esta forma el usuario planifica mejor sus desplazamientos, y considerar la opción del uso del transporte público que permite reducción de las emisiones contaminantes. 
 
 La información de balizamiento de los vehículos especiales que llega al usuario final dependerá de la implementación realizada por el agente/tercero que consume la información de la plataforma DGT 3.0 y la publica a través del sistema de información del vehículo, aplicación móvil u otros dispositivos.
 
-La plataforma cuenta con dos funcionalidades diferenciadas para la **publicación (envío)** y para la **suscripción (recepción)** de información. La primera es a través de una API REST y la segunda a través de un servicio MQTT en tiempo real.
+La plataforma cuenta con dos funcionalidades diferenciadas para la **publicación (envío)** y para la **suscripción (recepción)** de información. La primera es a través de una API REST del caso de uso y la segunda a través de un servicio MQTT en tiempo real. Además la información de cortes de vía se publicará por bandeja de salida.
 
 Tanto la funcionalidad de publicación como de suscripción requieren de certificados de acceso distintos que deben ser solicitados y suministrados por DGT 3.0. Estos certificados, de no haber sido solicitados ya, se deberán solicitar a *[soporte@cmobility30.es](mailto:soporte@cmobility30.es)*.
 
@@ -16,8 +16,6 @@ A continuación se muestran las URLs con las que se accede a cada funcionalidad:
 | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Publicación | https://pre.cmobility30.es/use-case-10 | Endpoint del entorno de integración de clientes para la publicación (ciertos métodos de publicación serán accesibles para el consumo) |
 | Suscripción | mqtt://mqtt.pre.cmobility30.es:8883    | Endpoint del entorno de integración para la suscripción                                                                               |
-
-A continuación se describen las dos funcionalidades.
 
 ## Publicación
 
@@ -31,18 +29,15 @@ Este caso de uso dispone de una API REST para la publicación (envío) de los da
 
 > [Metodos de publicación](publicacion/Metodos)
 
-**Nota:** *Algunos métodos de publicación para la obtención de información también podrán ser utilizados por los consumidores .*
 
 ## Suscripción
 
-Este caso de uso también dispone de un servicio de suscripción (recepción) de datos por parte de las empresas que así lo deseen mediante el protocolo MQTT. Este caso de uso es solo para **los servicios de seguimiento de las pruebas o eventos deportivos**, si se desea la suscripción a la información de eventos de conos (cortes de carretera) se debe hacer a través de la interfaz de bandeja de salida que puede encontrarse en:
-
-[Caso de uso 4. Panel de mensajes virtual](https://gitlab.cs.cmobility30.es/dgt3.0_esp/caso-de-uso-4)
+Este caso de uso también dispone de un servicio de suscripción (recepción) de datos por parte de las empresas que así lo deseen mediante el protocolo MQTT. Este caso de uso es solo para **los servicios de seguimiento de las pruebas o eventos deportivos**, si se desea la suscripción a la información de eventos de conos (cortes de carretera) se debe hacer a través de la interfaz de bandeja de salida que puede encontrarse en el [caso de uso 4. Panel de mensajes virtual.](https://gitlab.cs.cmobility30.es/dgt3.0_esp/caso-de-uso-4)
 
 
 A continuación se pueden encontrar los detalles de la suscripción MQTT para este caso de uso 10 (Eventos deportivos):
 
-**MQTT (MQ Telemetry Transport)** es un protocolo de mensajería que se usa como un método simple y liviano para transferir datos hacia/desde dispositivos de baja potencia.
+**MQTT (MQ Telemetry Transport)** es un protocolo de mensajería que se usa como un método simple y liviano para transferir datos hacia/desde dispositivos de baja potencia. Puede ver más información y un ejemplo de conexión [aquí](https://gitlab.cs.cmobility30.es/dgt3.0_esp/general/-/wikis/MQTT).
 
 El protocolo admite un único patrón de mensajería, el patrón **Publicar-Suscribir**: cada mensaje es publicado en un tópico al que se debe suscribir para recibir la información.
 
@@ -67,7 +62,9 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
         ]
     },
     "properties": {
-        "objectid_1": 1,
+        "idEvento": 1,
+        "idEtapa": 123,
+        "objectid_1": 123123,
         "objectid": 63993,
         "ddtram_cod": 58651,
         "ddcar_codi": "58312",
@@ -131,25 +128,27 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
 ]
 ```
 
-Schema para publicación de eventos deportivos a través de la plataforma DGT 3.0. Publica la información geométrica del evento junto con sus carreteras, pk y horarios de paso:
+Descripción de los campos para el caso de uso de eventos deportivos a través de la plataforma DGT 3.0. Publica la información geométrica del evento junto con sus carreteras, pk y horarios de paso:
 
 - **type** (string): identificador del Feature.
 
-- **geometry**: Colección de geometrias de cada tramo etapa de TR10. Representacion geometrica con  las coordenadas.
+- **geometry**: Colección de coordenadas que representan el resultado de realizar el seguimiento de una prueba deportiva. Esta colección de coordenadas estará contenida en la colección representada por el campo _geom_ de este mismo documento JSON
   
   - **type**(string): identificador del tipo de geometría.
   
   - **coordinates**: Colección de coordenadas del rutómetro.
 
-- **timestamp** (fecha UTC): fecha y hora en formato UTC del momento en el que el parking se ha actualizado por última vez. Es necesario que no sea un timestamp futuro con respecto a la hora UTC actual. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC
-
 - **properties**: Propiedades del schema para la publicación de eventos deportivos.
 
-- **objectid_1**(integer): Identificador del TramoEtapa
+- **eventoId** (integer):Identificador del evento deportivo
 
+- **etapaId** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
+
+- **objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**etapaId**_.
+  
 - **objectid**(integer): Identificador del objeto según GIS.
 
-- **ddtram_cod**(int): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)"
+- **ddtram_cod**(int): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)
 
 - **ddcar_codi**(string): Identificador de la carretera en BDC (Base de Datos de Carreteras)
 
@@ -197,7 +196,7 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **cod_vialidad**(string): Código identificativo de la vialidad por la que se ve afectado el tramo
 
-- **geom**(string): Colección de coordenadas del rutometro.
+- **geom**(string): Colección de coordenadas que representan la ruta total del tramo sobre el que se está haciendo el seguimiento.
 
 - **tsinicio**(ZonedDateTime): Fecha de inicio de la prueba. 
 
@@ -205,15 +204,11 @@ Schema para publicación de eventos deportivos a través de la plataforma DGT 3.
 
 - **evento** (número entero): Denominación del evento resuelto en DGT
 
-- **timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC. La fecha debe finalizar con el caracter 'Z' que marca que está en UTC.
-
-Ver más información y un ejemplo de conexión [aquí](https://gitlab.cs.cmobility30.es/dgt3.0_esp/general/-/wikis/MQTT).
-
-**Nota:** *La información que se está publicando en el entorno de desarrollo es una simulación con información no real que va cambiando a lo largo del día, de forma que se pueda probar la interface de consumo.*
+- **timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
 
 ## Errores
 
-Como se ha indicado anteriormente, todas las respuestas HTTP que no sean **200 – OK**, se pueden considerar **inválidas**. El formato de la respuesta de error es como el siguiente ejemplo:
+Todas las respuestas HTTP que no sean **200 – OK**, se pueden considerar **inválidas**. El formato de la respuesta de error es como el siguiente ejemplo:
 
 ```json
 {
@@ -223,9 +218,7 @@ Como se ha indicado anteriormente, todas las respuestas HTTP que no sean **200 �
 }
 ```
 
-*Esto no aplica para el **Caso de Uso 10 - Eventos deportivos**. La información relativa a los errores en ese caso se puede encontrar aquí.
-
-Estos errores tendrán tres categorías principales:
+La información relativa a los errores en estee caso de uso se puede encontrar aquí. Estos errores tendrán tres categorías principales:
 
 #### Error de Autentificación
 
@@ -255,6 +248,17 @@ Estos errores tendrán tres categorías principales:
   | 12   | Access denied role                                                  |
   | 13   | Unique key violated                                                 |
   | 14   | There is an error in one or more elements                           |
+  | 15   | Invalid GeoJson                                                     |
+  | 16   | GeoJson does not belong to municipality                             |
+  | 17   | TimestampStart should be future                                     |
+  | 18   | TimestampEnd should be future                                       |
+  | 19   | TimestampStart should be before TimestampEnd                        |
+  | 20   | The type is not a cone                                              |
+  | 21   | Cone use type has to be Infrastructure                              |
+  | 22   | Cone vehicle type has to be None                                    |
+  | 23   | The beacon type must have value 4 (Unique)                          |
+  | 24   | The plan requested to track was not found                           |
+  | 25   | The event requested to track has not started yet or has already finished  |
 
 En el caso de obtener un *error 3 - Missing required property* la respuesta obtenida tendrá un valor en el *message* que nos indicará los campos que faltan por enviar:
 
@@ -272,4 +276,4 @@ En el caso de obtener un *error 3 - Missing required property* la respuesta obte
   
   | Code | Message        |
   | ---- | -------------- |
-  | 15   | Internal error |
+  | 26   | Internal error |
