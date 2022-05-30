@@ -4,6 +4,6 @@
 
 - [Métodos de publicación](publicacion/Metodos)
 
-- [Tablas maestras](publicacion/Tablas)
+- [Tablas maestras](publicacion/Tablas-Maestras)
 
 [FAQ](publicacion/FAQ)
