@@ -88,9 +88,6 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
         "pkinigis": 0,
         "pkfingis": 14520,
         "shape_leng": 29189.174671589997,
-        "shape_length": 0.046871310877717093,
-        "hora_inicio_paso": "15:30:00",
-        "hora_fin_paso": "21:00:00",
         "pk_inicio_tram_etp": 0.20000000000000001,
         "pk_fin_tram_etp": 4.75,
         "tipo_vialidad": "Carretera normalizada",
@@ -183,11 +180,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
 - **pkfingis**(integer): Punto kilométrico de fin del tramo según GIS.
 
-- **shape_length**(numeric): Longitud de la forma según coordenadas
-
-- **hora_fin_paso**(Time): Horario de paso del último participante
-
-- **hora_inicio_paso**(Time): Horario de paso del primer participante
+- **shape_leng**(numeric): Longitud de la forma según coordenadas
 
 - **ddcar_carr**(string): Nomenclatura oficial de la carretera en base de datos de carreteras
 
