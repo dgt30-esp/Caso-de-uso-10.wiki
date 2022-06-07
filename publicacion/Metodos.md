@@ -70,7 +70,7 @@ Información sobre el ***endpoint***:
 {
     "actionId": "CLI_235",
     "beaconId": "cff92179-dc0a-47da-bd9e-5e9c5b14d251",
-    "beaconTypeId": 1,
+    "beaconTypeId": 4,
     "timestamp": "2021-03-15T13:34:00.000Z",
     "lon" : "-7.009654361999935",
     "lat" : "38.52736428400004",
