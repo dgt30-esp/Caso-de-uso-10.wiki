@@ -110,7 +110,7 @@ Información sobre el ***endpoint***:
 
 - Method: POST
 
-- URL: {baseUrl}/v1/cone/events
+- URL: {baseUrl}/v1/cone/event
 
 - Body:
   
