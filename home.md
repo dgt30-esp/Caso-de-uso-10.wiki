@@ -204,7 +204,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
 ## Errores
 
-Todas las respuestas HTTP que no sean **200 – OK**, se pueden considerar **inválidas**. El formato de la respuesta de error es como el siguiente ejemplo:
+Todas las respuestas HTTP que no sean **200 – OK**, se pueden considerar **inválidas**. No obstante, determinados métodos de la API pueden responder con código **202 - ACCEPTED** junto con una descripción indicando el motivo de aceptación. Independientemente de si el código del mensaje es 202 o uno de error, el formato de la respuesta es como el siguiente ejemplo:
 
 ```json
 {
@@ -214,7 +214,16 @@ Todas las respuestas HTTP que no sean **200 – OK**, se pueden considerar **inv
 }
 ```
 
-La información relativa a los errores en estee caso de uso se puede encontrar aquí. Estos errores tendrán tres categorías principales:
+#### Respuestas parcialmente satisfactorias
+
+- HTTP Status: **202 - Accepted**
+
+  | Code | Message                                                          |
+  | ---- | ---------------------------------------------------------------- |
+  | 27   | One more Beacon is expected in order to do the dynamic tracking  |
+
+
+La información relativa a los errores en este caso de uso se puede encontrar aquí. Estos errores tendrán tres categorías principales:
 
 #### Error de Autentificación
 
@@ -233,7 +242,7 @@ La información relativa a los errores en estee caso de uso se puede encontrar a
   | 0    | Authenticate                                                        |
   | 2    | Entity ID not found                                                 |
   | 3    | Missing required property                                           |
-  | 4    | The entity received cannot be proccessed                            |
+  | 4    | The entity received cannot be processed                             |
   | 5    | Incorrect token received                                            |
   | 6    | Expired token received                                              |
   | 7    | There is an error with the token provided. Please request a new one |
@@ -255,6 +264,7 @@ La información relativa a los errores en estee caso de uso se puede encontrar a
   | 23   | The beacon type must have value 4 (Unique)                          |
   | 24   | The plan requested to track was not found                           |
   | 25   | The event requested to track has not started yet or has already finished  |
+  | 26   | The provided coordinates for both dynamic tracking beacons are exactly the same |
 
 En el caso de obtener un *error 3 - Missing required property* la respuesta obtenida tendrá un valor en el *message* que nos indicará los campos que faltan por enviar:
 
@@ -272,4 +282,4 @@ En el caso de obtener un *error 3 - Missing required property* la respuesta obte
   
   | Code | Message        |
   | ---- | -------------- |
-  | 26   | Internal error |
+  | 28   | Internal error |
