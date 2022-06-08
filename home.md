@@ -130,6 +130,8 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
 
 Descripción de los campos para el caso de uso de eventos deportivos a través de la plataforma DGT 3.0. Publica la información geométrica del evento junto con sus carreteras, pk y horarios de paso:
 
+**(*)= Campo que pueden no aparecer en el JSON publicado**
+
 - **type** (string): identificador del Feature.
 
 - **geometry**: Colección de coordenadas que representan el resultado de realizar el seguimiento de una prueba deportiva. Esta colección de coordenadas estará contenida en la colección representada por el campo _geom_ de este mismo documento JSON
@@ -146,7 +148,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
 - **objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**etapaId**_.
   
-- **objectid**(integer): Identificador del objeto según GIS.
+- **(*) objectid**(integer): Identificador del objeto según GIS.
 
 - **ddtram_cod**(int): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)
 
@@ -162,25 +164,25 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
 - **ddtram_t_1**(string):Tipología del tramo en base de datos de carreteras
 
-- **ddtram_lon**(integer):Longitud total del tramo en base de datos de carreteras
+- **(*) ddtram_lon**(integer):Longitud total del tramo en base de datos de carreteras
 
 - **pk_ini**(string): Punto kilométrico de inicio del tramo y oficial del tramo en base de datos de carreteras.
 
 - **pk_fin**(string): Punto kilométrico de fin del tramo y oficial del tramo en base de datos de carreteras.
 
-- **idtipovian**(string): Tipología de la carretera en Bases de datos de carreteras
+- **i(*) dtipovian**(string): Tipología de la carretera en Bases de datos de carreteras
 
 - **ddprov_pro**(string): Provincia del tramo en base de datos de carreteras
 
-- **ddcom_comu**(string): Comunidad autónoma del tramo en base de datos de carreteras
+- **(*) ddcom_comu**(string): Comunidad autónoma del tramo en base de datos de carreteras
 
-- **color**(string): Color de vía segun GIS para mapamovilidad.es
+- **(*) color**(string): Color de vía segun GIS para mapamovilidad.es
 
-- **pkinigis**(integer): Punto kilométrico de inicio del tramo según el GIS.
+- **(*) pkinigis**(integer): Punto kilométrico de inicio del tramo según el GIS.
 
-- **pkfingis**(integer): Punto kilométrico de fin del tramo según GIS.
+- **(*) pkfingis**(integer): Punto kilométrico de fin del tramo según GIS.
 
-- **shape_leng**(numeric): Longitud de la forma según coordenadas
+- **(*) shape_leng**(numeric): Longitud de la forma según coordenadas
 
 - **ddcar_carr**(string): Nomenclatura oficial de la carretera en base de datos de carreteras
 
