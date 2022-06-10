@@ -150,7 +150,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
   
 - **(*) objectid**(integer): Identificador del objeto según GIS.
 
-- **ddtram_cod**(int): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)
+- **ddtram_cod**(integer): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)
 
 - **ddcar_codi**(string): Identificador de la carretera en BDC (Base de Datos de Carreteras)
 
@@ -186,9 +186,9 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
 - **ddcar_carr**(string): Nomenclatura oficial de la carretera en base de datos de carreteras
 
-- **pk_inicio_tram_etp**(integer): Punto kilométrico de inicio de ocupación del tramo 
+- **pk_inicio_tram_etp**(integer): Punto kilométrico de inicio de ocupación del tramo etapa.
 
-- **pk_fin_tram_etp**(integer): Punto kilométrico de fin de ocupación del tramo etapa
+- **pk_fin_tram_etp**(integer): Punto kilométrico de fin de ocupación del tramo etapa.
 
 - **tipo_vialidad**(string): Descripción de la vialidad por la que se ve afectado el tramo
 
