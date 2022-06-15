@@ -118,10 +118,10 @@ En el tópico se publican los eventos en formato JSON. Aquí se puede ver un eje
 		[-8.09096999999997, 42.43261000000007, 0]
             ]
         },
-        "tsinicio": "2022-05-07T02:00:00",
-        "tsfin": "2022-05-07T02:00:00",
+        "tsinicio": "2022-05-07T02:00:00Z",
+        "tsfin": "2022-05-07T02:00:00Z",
         "evento": "XXIII SUBIDA A SALETA",
-        "timestamp" : "2022-05-07T12:00:00"
+        "timestamp" : "2022-05-07T12:00:00Z"
     }
 }
 ]
