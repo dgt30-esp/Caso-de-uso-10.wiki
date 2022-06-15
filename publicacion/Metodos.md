@@ -98,7 +98,7 @@ Información sobre el ***endpoint***:
   - **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
 
-**Nota**: *_Para identificar un evento que requiere un seguimiento estático (tipo de seguimiento que requiere una única baliza), la baliza deberá ser identificada con un valor del campo **beaconTypeId** de 1= Start._*
+**Nota**: *_Para identificar un evento que requiere un seguimiento estático (tipo de seguimiento que requiere una única baliza), la baliza deberá ser identificada con un valor del campo **beaconTypeId** de 4= Unique._*
 
 ## Metodos requeridos para la integración de conos conectados
 
