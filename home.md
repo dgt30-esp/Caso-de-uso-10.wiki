@@ -141,67 +141,67 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
 - **properties**: Propiedades del schema para la publicación de eventos deportivos.
 
-- **eventoId** (integer):Identificador del evento deportivo
+   - **eventoId** (integer):Identificador del evento deportivo
 
-- **etapaId** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
+   - **etapaId** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
 
-- **objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**etapaId**_.
+   - **objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**etapaId**_.
   
-- **(*) objectid**(integer): Identificador del objeto según GIS.
+   - **(*) objectid**(integer): Identificador del objeto según GIS.
 
-- **ddtram_cod**(integer): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)
+   - **ddtram_cod**(integer): Identificador oficial del tramo en BDC (Base de Datos de Carreteras)
 
-- **ddcar_codi**(string): Identificador de la carretera en BDC (Base de Datos de Carreteras)
+   - **ddcar_codi**(string): Identificador de la carretera en BDC (Base de Datos de Carreteras)
 
-- **ddcar_deno**(string): Denominación de carretera en BDC (Base de Datos de Carreteras)
+   - **ddcar_deno**(string): Denominación de carretera en BDC (Base de Datos de Carreteras)
 
-- **ddtram_den**(string): Denominación del tramo en base de datos de carreteras
+   - **ddtram_den**(string): Denominación del tramo en base de datos de carreteras
 
-- **ddtram_tip**(string):Tipología del titular del tramo en bases de datos de carreteras
+   - **ddtram_tip**(string):Tipología del titular del tramo en bases de datos de carreteras
 
-- **ddtram_tit**(string): Nombre del titular del tramo en bases de datos de carreteras
+   - **ddtram_tit**(string): Nombre del titular del tramo en bases de datos de carreteras
 
-- **ddtram_t_1**(string):Tipología del tramo en base de datos de carreteras
+   - **ddtram_t_1**(string):Tipología del tramo en base de datos de carreteras
 
-- **(*) ddtram_lon**(integer):Longitud total del tramo en base de datos de carreteras
+   - **(*) ddtram_lon**(integer):Longitud total del tramo en base de datos de carreteras
 
-- **pk_ini**(string): Punto kilométrico de inicio del tramo y oficial del tramo en base de datos de carreteras.
+   - **pk_ini**(string): Punto kilométrico de inicio del tramo y oficial del tramo en base de datos de carreteras.
 
-- **pk_fin**(string): Punto kilométrico de fin del tramo y oficial del tramo en base de datos de carreteras.
+   - **pk_fin**(string): Punto kilométrico de fin del tramo y oficial del tramo en base de datos de carreteras.
 
-- **i(*) dtipovian**(string): Tipología de la carretera en Bases de datos de carreteras
+   - **(*) dtipovian**(string): Tipología de la carretera en Bases de datos de carreteras
 
-- **ddprov_pro**(string): Provincia del tramo en base de datos de carreteras
+   - **ddprov_pro**(string): Provincia del tramo en base de datos de carreteras
 
-- **(*) ddcom_comu**(string): Comunidad autónoma del tramo en base de datos de carreteras
+   - **(*) ddcom_comu**(string): Comunidad autónoma del tramo en base de datos de carreteras
 
-- **(*) color**(string): Color de vía segun GIS para mapamovilidad.es
+   - **(*) color**(string): Color de vía segun GIS para mapamovilidad.es
 
-- **(*) pkinigis**(integer): Punto kilométrico de inicio del tramo según el GIS.
+   - **(*) pkinigis**(integer): Punto kilométrico de inicio del tramo según el GIS.
 
-- **(*) pkfingis**(integer): Punto kilométrico de fin del tramo según GIS.
+   - **(*) pkfingis**(integer): Punto kilométrico de fin del tramo según GIS.
 
-- **(*) shape_leng**(numeric): Longitud de la forma según coordenadas
+   - **(*) shape_leng**(numeric): Longitud de la forma según coordenadas
 
-- **ddcar_carr**(string): Nomenclatura oficial de la carretera en base de datos de carreteras
+   - **ddcar_carr**(string): Nomenclatura oficial de la carretera en base de datos de carreteras
 
-- **pk_inicio_tram_etp**(integer): Punto kilométrico de inicio de ocupación del tramo etapa.
+   - **pk_inicio_tram_etp**(integer): Punto kilométrico de inicio de ocupación del tramo etapa.
 
-- **pk_fin_tram_etp**(integer): Punto kilométrico de fin de ocupación del tramo etapa.
+   - **pk_fin_tram_etp**(integer): Punto kilométrico de fin de ocupación del tramo etapa.
 
-- **tipo_vialidad**(string): Descripción de la vialidad por la que se ve afectado el tramo
+   - **tipo_vialidad**(string): Descripción de la vialidad por la que se ve afectado el tramo
 
-- **cod_vialidad**(string): Código identificativo de la vialidad por la que se ve afectado el tramo
+   - **cod_vialidad**(string): Código identificativo de la vialidad por la que se ve afectado el tramo
 
-- **geom**(string): Colección de coordenadas que representan la ruta total del tramo sobre el que se está haciendo el seguimiento.
+   - **geom**(string): Colección de coordenadas que representan la ruta total del tramo sobre el que se está haciendo el seguimiento.
 
-- **tsinicio**(ZonedDateTime): Fecha de inicio de la prueba. 
+   - **tsinicio**(ZonedDateTime): Fecha de inicio de la prueba. 
 
-- **tsfin**(ZonedDateTime): Fecha de fin de la prueba.
+   - **tsfin**(ZonedDateTime): Fecha de fin de la prueba.
 
-- **evento** (Integer): Denominación del evento resuelto en DGT
+   - **evento** (Integer): Denominación del evento resuelto en DGT
 
-- **timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
+   - **timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
 
 ## Errores
 
