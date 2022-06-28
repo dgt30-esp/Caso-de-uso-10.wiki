@@ -199,7 +199,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
    - **tsfin**(ZonedDateTime): Fecha de fin de la prueba.
 
-   - **evento** (Integer): Denominación del evento resuelto en DGT
+   - **evento** (String): Denominación del evento resuelto en DGT
 
    - **timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
 
