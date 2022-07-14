@@ -133,7 +133,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
 - **type** (string): identificador del Feature.
 
-- **geometry**: Colección de coordenadas que representan el resultado de realizar el seguimiento de una prueba deportiva. Esta colección de coordenadas estará contenida en la colección representada por el campo _geom_ de este mismo documento JSON
+- **geometry**: Colección de coordenadas que representan el resultado de realizar el seguimiento de una prueba deportiva. Esta colección de coordenadas estará contenida en la colección representada por el campo _geom_ de este mismo documento JSON. De la colección de coordenadas de seguimiento que se publica la primera de la lista se corresponde con la ubicación del coche de cola, mientras que la última de la lista se corresponde con el coche de cabeza.
   
   - **type**(string): identificador del tipo de geometría.
   
@@ -193,7 +193,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
    - **cod_vialidad**(string): Código identificativo de la vialidad por la que se ve afectado el tramo
 
-   - **geom**(string): Colección de coordenadas que representan la ruta total del tramo sobre el que se está haciendo el seguimiento.
+   - **geom**(string): Colección de coordenadas que representan la ruta total del tramo sobre el que se está haciendo el seguimiento. De la colección de coordenadas de que se publica, la primera de la lista se corresponde con la ubicación donde comienza el evento, mientras que la última de la lista se corresponde con la ubicación donde este finaliza.
 
    - **tsinicio**(ZonedDateTime): Fecha de inicio de la prueba. 
 
