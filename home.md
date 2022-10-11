@@ -143,9 +143,9 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
    - **idEvento** (integer):Identificador del evento deportivo
 
-   - **etapaId** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
+   - **idEtapa** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
 
-   - **objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**etapaId**_.
+   - **objectid_1** (integer): Identificador del tramo que pertenece a una etapa única definida por el campo _**idEtapa**_.
   
    - **(*) objectid**(integer): Identificador del objeto según GIS.
 
