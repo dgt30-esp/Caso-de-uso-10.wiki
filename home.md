@@ -141,7 +141,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
 - **properties**: Propiedades del schema para la publicación de eventos deportivos.
 
-   - **eventoId** (integer):Identificador del evento deportivo
+   - **idEvento** (integer):Identificador del evento deportivo
 
    - **etapaId** (integer): Identificador de la etapa que pertenece a un evento deportivo único definido por el campo _**idEvento**_.
 
