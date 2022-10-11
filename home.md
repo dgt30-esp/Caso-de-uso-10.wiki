@@ -169,7 +169,7 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 
    - **pk_fin**(string): Punto kilométrico de fin del tramo y oficial del tramo en base de datos de carreteras.
 
-   - **(*) dtipovian**(string): Tipología de la carretera en Bases de datos de carreteras
+   - **(*) idtipovian**(string): Tipología de la carretera en Bases de datos de carreteras
 
    - **ddprov_pro**(string): Provincia del tramo en base de datos de carreteras
 
