@@ -123,6 +123,7 @@ Información sobre el ***endpoint***:
    "lat": 41.456123,
    "lon": 1.928123,
    "vehicleTypeId": 0,
+   "eventTypeId": 2,
    "hdop": 1,
    "deviceTypeId": 3,
    "deviceUseTypeId": 3,
