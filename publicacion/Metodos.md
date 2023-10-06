@@ -144,7 +144,9 @@ Información sobre el ***endpoint***:
 
 · **(*)lon** (número decimal): Longitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
-· **(*)vehicleTypeId** (número entero): Identificador del tipo de vehículo. Para este caso de uso el único valor que aplica dentro de los posibles valores en /eventTypes es **0= None** .
+· **(*)vehicleTypeId** (número entero): Identificador del tipo de vehículo. Para este caso de uso el único valor que aplica dentro de los posibles valores en /vehicleTypeId es **0= None** .
+
+· **(*)eventTypeId** (número entero): identificador del tipo de evento. Posibles valores en /eventTypes. 1 = Encendido, 2 = Activado, 3 = Apagado.
 
 · **(*)hdop**: Valor DOP para determinar la calidad de la información del GPS. Más información [aquí](https://en.wikipedia.org/wiki/Dilution_of_precision_(navigation))
 
