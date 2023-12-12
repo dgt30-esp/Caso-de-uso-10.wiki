@@ -157,3 +157,14 @@ Información sobre el ***endpoint***:
 
 · **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
+## Requisitos cono
+
+Con objeto de mantener la calidad de los mensajes se aplicarán los siguientes requisitos al contenido de los mensajes:
+
+* La posición geográfica debe estar contenida en el territorio español
+* La posición proporcionada por el GPS no debe tener un error mayor a 5 metros
+* Se establece a continuación el orden, cantidad y frecuencia de los mensajes:
+  1. Eventos de tipo **Encendido**, un único mensaje (opcional).
+  1. Eventos de tipo **Activado**, tantos mensajes cómo dure la actividad de la baliza con una frecuencia de 10 minutos entre mensajes.
+  1. Eventos de tipo **Apagado**, un único mensaje.
+
