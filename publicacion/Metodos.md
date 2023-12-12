@@ -139,7 +139,7 @@ Información sobre el ***endpoint***:
 
 · **(*)beaconTypeId** (número entero):  Identificador del tipo de baliza. El único posible valor es  /beaconTypes. 4= Unique
 
-· **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antiguedad con respecto a la hora UTC.
+· **(*)timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 15 segundos de antiguedad con respecto a la hora UTC y que no sea un timestamp a futuro.
 
 · **(*)lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento
 
