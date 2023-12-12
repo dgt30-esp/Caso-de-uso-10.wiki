@@ -157,7 +157,7 @@ Información sobre el ***endpoint***:
 
 · **(*)speed** (número decimal): velocidad en kilómetros por hora a la que se encuentra el elemento en el momento que envía el evento
 
-## Requisitos cono
+### Requisitos cono
 
 Con objeto de mantener la calidad de los mensajes se aplicarán los siguientes requisitos al contenido de los mensajes:
 
