@@ -2,8 +2,8 @@
 
 **Publicación**
 
-- [Métodos de publicación](publicacion/Metodos)
+- [Métodos de publicación](https://github.com/dgt30-esp/Caso-de-uso-10/wiki/Metodos)
 
-- [Tablas maestras](publicacion/Tablas-Maestras)
+- [Tablas maestras](https://github.com/dgt30-esp/Caso-de-uso-10/wiki/Tablas-Maestras)
 
 [FAQ](publicacion/FAQ)
