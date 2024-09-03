@@ -46,7 +46,8 @@ El protocolo admite un único patrón de mensajería, cada mensaje es publicado 
 
 La suscripción al servicio de este caso de uso deberá ser mediante los tópicos:
 
-> out_usecase10_cones \\
+> out_usecase10_cones
+
 > out_usecase10_v2
 
 En los tópicos se publican los eventos en formato JSON. Aquí se puede ver un ejemplo para cada tópico:
