@@ -42,89 +42,23 @@ A continuación se pueden encontrar los detalles de la suscripción MQTT para es
 
 **MQTT (MQ Telemetry Transport)** es un protocolo de mensajería que se usa como un método simple y liviano para transferir datos hacia/desde dispositivos de baja potencia. Puede ver más información y un ejemplo de conexión [aquí](https://github.com/dgt30-esp/General/wiki/MQTT).
 
-El protocolo admite un único patrón de mensajería, el patrón **Publicar-Suscribir**: cada mensaje es publicado en un tópico al que se debe suscribir para recibir la información.
+El protocolo admite un único patrón de mensajería, cada mensaje es publicado en un tópico al que se debe suscribir para recibir la información. Existen dos tópicos diferentes, para representar la información de conos y señales v2.
 
-La suscripción al servicio de este caso de uso deberá ser mediante el tópico:
+La suscripción al servicio de este caso de uso deberá ser mediante los tópicos:
 
-> usecase10/events
+> out_usecase10_cones
+> out_usecase10_v2
 
-En el tópico se publican los eventos en formato JSON. Aquí se puede ver un ejemplo:
+En los tópicos se publican los eventos en formato JSON. Aquí se puede ver un ejemplo para cada tópico:
 
 ```json
-[
 {
-    "type": "Feature",
-    "geometry": {
-        "type": "LineString",
-        "coordinates": [
-           [-8.08815999999996, 42.433350000000075, 0],
-	   [-8.088169999999934, 42.433350000000075, 0],
-	   [-8.088289999999972, 42.433370000000025, 0],
-	   [-8.08851999999996, 42.43340000000006, 0],
-	   [-8.088619999999935, 42.43341000000004, 0]
-        ]
-    },
-    "properties": {
-        "idEvento": 1,
-        "idEtapa": 123,
-        "objectid_1": 123123,
-        "objectid": 63993,
-        "ddtram_cod": 58651,
-        "ddcar_codi": "58312",
-        "ddcar_deno": "De Carballiño (N-541) a Parada de Laviote (OU-0416)",
-        "ddtram_den": "De Carballiño (N-541) a Parada de Laviote (OU-0416)",
-        "ddtram_tip": "Diputación Provincial o Foral",
-        "ddtram_tit": "Excma. Diputación Provincial de Orense",
-        "ddtram_t_1": "Carretera Convencional",
-        "ddtram_lon": 14.802,
-        "pk_ini": 0,
-        "pk_fin": 14.52,
-        "idtipovian": "Convencional (Red Provincial)",
-        "ddprov_pro": "Ourense",
-        "ddcom_comu": "Galicia",
-        "color": 0,
-        "ddcar_carr": "OU-0417",
-        "ddtvia_ord": 3,
-        "pkinigis": 0,
-        "pkfingis": 14520,
-        "shape_leng": 29189.174671589997,
-        "pk_inicio_tram_etp": 0.20000000000000001,
-        "pk_fin_tram_etp": 4.75,
-        "tipo_vialidad": "Carretera normalizada",
-        "cod_vialidad": "RCL",
-        "geom": {
-            "type": "LineString",
-            "coordinates": [
-                [-8.08815999999996, 42.433350000000075, 0],
-		[-8.088169999999934, 42.433350000000075, 0],
-		[-8.088289999999972, 42.433370000000025, 0],
-		[-8.08851999999996, 42.43340000000006, 0],
-		[-8.088619999999935, 42.43341000000004, 0],
-		[-8.088729999999941, 42.43341000000004, 0],
-		[-8.088919999999973, 42.43341000000004, 0],
-		[-8.08913999999993, 42.43339000000003, 0],
-		[-8.089369999999974, 42.433370000000025, 0],
-		[-8.089719999999943, 42.433340000000044, 0],
-		[-8.089899999999943, 42.43332000000004, 0],
-		[-8.089979999999969, 42.43330000000003, 0],
-		[-8.09003999999993, 42.433290000000056, 0],
-		[-8.090119999999956, 42.433250000000044, 0],
-		[-8.090209999999956, 42.433200000000056, 0],
-		[-8.090309999999931, 42.43313000000006, 0],
-		[-8.090399999999931, 42.43307000000004, 0],
-		[-8.090559999999925, 42.43294000000003, 0],
-		[-8.090799999999945, 42.43274000000008, 0],
-		[-8.090889999999945, 42.43268000000006, 0],
-		[-8.09096999999997, 42.43261000000007, 0]
-            ]
-        },
-        "tsinicio": "2022-05-07T02:00:00Z",
-        "tsfin": "2022-05-07T02:00:00Z",
-        "evento": "XXIII SUBIDA A SALETA",
-        "timestamp" : "2022-05-07T12:00:00Z"
-    }
+"actionId":"f58ed72f41c9f3e10dd34e62afb7bf2a92b313e1bb2f74e367de80092c854a7c",
+"timestamp":"2024-09-03T10:02:01.203Z",
+"lon":-3.68563,
+"lat":40.24298,
+"eventTypeId":2
 }
-]
 ```
 
 Descripción de los campos para el caso de uso de eventos deportivos a través de la plataforma DGT 3.0. Publica la información geométrica del evento junto con sus carreteras, pk y horarios de paso:
