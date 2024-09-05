@@ -15,7 +15,7 @@ A continuación se muestran las URLs con las que se accede a cada funcionalidad:
 | Modo        | URL                                    | Descripción                                                                                                                           |
 | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Publicación | https://pre.cmobility30.es/use-case-10 | Endpoint del entorno de integración de clientes para la publicación (ciertos métodos de publicación serán accesibles para el consumo) |
-| Suscripción | mqtt://mqtt.pre.cmobility30.es:8883    | Endpoint del entorno de integración para la suscripción                                                                               |
+| Suscripción | ssl://preproduction.cmobility30.es:8883  | Endpoint del entorno de integración para la suscripción                                                                               |
 
 ## Publicación
 
