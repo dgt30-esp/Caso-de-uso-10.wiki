@@ -40,7 +40,7 @@ Este caso de uso también dispone de un servicio de suscripción (recepción) de
 
 A continuación se pueden encontrar los detalles de la suscripción MQTT para este caso de uso 10 (Eventos deportivos):
 
-**MQTT (MQ Telemetry Transport)** es un protocolo de mensajería que se usa como un método simple y liviano para transferir datos hacia/desde dispositivos de baja potencia. Puede ver más información y un ejemplo de conexión [aquí](https://github.com/dgt30-esp/General/wiki/MQTT).
+**MQTT (MQ Telemetry Transport)** es un protocolo de mensajería que se usa como un método simple y liviano para transferir datos hacia/desde dispositivos de baja potencia.
 
 El protocolo admite un único patrón de mensajería, cada mensaje es publicado en un tópico al que se debe suscribir para recibir la información. Existen dos tópicos diferentes, para representar la información de conos y señales v2.
 
@@ -82,6 +82,8 @@ Descripción de los campos para el caso de uso de eventos deportivos a través d
 - **lat** (número decimal): latitud de coordenadas de tipo WGS 84 donde se ha generado el evento.
 - **timestamp** (Fecha UTC): Fecha y hora en formato UTC del momento en el que el evento se ha generado. Es necesario que sea de un máximo de 30 segundos de antigüedad con respecto a la hora UTC.
 - **speed** (número decimal): Velocidad a la que se mueve el dispositivo v2.
+
+Ver más información y un ejemplo de conexión [aquí](https://github.com/dgt30-esp/General/wiki/MQTT).
 
 ## Errores
 
